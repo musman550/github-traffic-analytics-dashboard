@@ -26,7 +26,7 @@
 
 ## Key facts
 - Tracked public repositories: 325
-- Last 30 days: 620 views, 15754 clones. Stars: 7. Forks: 0.
+- Last 30 days: 623 views, 15813 clones. Stars: 7. Forks: 0.
 - Source of data: GitHub REST API traffic endpoints (https://docs.github.com/rest/metrics/traffic)
 - GitHub keeps only 14 days of traffic and the top 10 referrers/paths; this project stores every day.
 
@@ -39,7 +39,7 @@
 - musfiraai-free-tools: 10 views, 403 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-free-tools
 - girlfriend-automate: 31 views, 218 clones, 0 stars (30 days) - https://github.com/musman550/girlfriend-automate
 - musfira-oracle-status: 4 views, 213 clones, 0 stars (30 days) - https://github.com/musman550/musfira-oracle-status
-- talashly-monitor: 36 views, 131 clones, 0 stars (30 days) - https://github.com/musman550/talashly-monitor
+- talashly-monitor: 36 views, 143 clones, 0 stars (30 days) - https://github.com/musman550/talashly-monitor
 - musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien: 13 views, 115 clones, 1 stars (30 days) - https://github.com/musman550/musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien
 
 ## FAQ
