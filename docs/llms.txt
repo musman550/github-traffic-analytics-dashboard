@@ -1,6 +1,6 @@
 # GitHub Traffic Analytics Dashboard
 
-> Free, open-source dashboard that stores GitHub repository traffic (views, clones, referrers, stars) permanently, beyond GitHub's 14-day limit. Public repositories only, no login. Data through 2026-12-05, updated 2026-12-06.
+> Free, open-source dashboard that stores GitHub repository traffic (views, clones, referrers, stars) permanently, beyond GitHub's 14-day limit. Public repositories only, no login. Data through 2026-12-06, updated 2026-12-07.
 
 ## Pages
 - [Dashboard](https://musman550.github.io/github-traffic-analytics-dashboard/): overview, trends, sources, repositories, insights, links, comments
@@ -8,7 +8,7 @@
 - [FAQ](https://musman550.github.io/github-traffic-analytics-dashboard/faq/): answers about GitHub traffic data, clones, unique visitors, limits
 - [Guide: keep GitHub traffic beyond 14 days](https://musman550.github.io/github-traffic-analytics-dashboard/guides/keep-github-traffic-history/): step-by-step with code
 - [Guide: GitHub traffic API reference](https://musman550.github.io/github-traffic-analytics-dashboard/guides/github-traffic-api-reference/): endpoints, fields, limits
-- [Weekly reports](https://musman550.github.io/github-traffic-analytics-dashboard/reports/): 4 completed weeks
+- [Weekly reports](https://musman550.github.io/github-traffic-analytics-dashboard/reports/): 5 completed weeks
 - [All repositories](https://musman550.github.io/github-traffic-analytics-dashboard/repositories/): descriptions, languages, stars, traffic
 - [Status](https://musman550.github.io/github-traffic-analytics-dashboard/status/): data freshness and collection run history
 - [Optimizer](https://musman550.github.io/github-traffic-analytics-dashboard/optimizer/): AI metadata optimizer: rules, safety checks, change log
@@ -26,6 +26,6 @@
 
 ## Key facts
 - Tracked public repositories: 325
-- Last 30 days: 623 views, 15813 clones. Stars: 7. Forks: 0.
+- Last 30 days: 615 views, 15666 clones. Stars: 7. Forks: 0.
 - Source of data: GitHub REST API traffic endpoints (https://docs.github.com/rest/metrics/traffic)
 - GitHub keeps only 14 days of traffic and the top 10 referrers/paths; this project stores every day.
