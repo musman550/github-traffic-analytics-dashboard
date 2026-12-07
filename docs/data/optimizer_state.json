@@ -1,19 +1,21 @@
 {
- "ai_calls": 20,
- "api_calls": 34,
+ "ai_calls": 19,
+ "api_calls": 77,
  "counts": {
   "ai": 10,
-  "applied": 8,
+  "applied": 10,
   "checked": 10,
-  "prs": 0,
+  "prs": 5,
   "rules": 0,
-  "skipped": 2
+  "skipped": 0
  },
  "enabled": true,
- "last_run": "2026-12-04T05:43:52+00:00",
+ "last_run": "2026-12-07T16:06:08+00:00",
  "mode": "live",
  "notes": [
-  "auto-merged musman550/musfiraai-tools-backend#20"
+  "auto-merged musman550/talashly#1",
+  "auto-merged musman550/girlfriend-automate#13",
+  "reverted talashly-monitor (views 32 -> 0)"
  ],
  "providers_configured": [
   "github-models",

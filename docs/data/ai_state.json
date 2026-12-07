@@ -151,14 +151,14 @@
    "bad": 1,
    "cool": 0,
    "day": {
-    "d": "2026-12-04",
-    "n": 20
+    "d": "2026-12-07",
+    "n": 19
    },
    "fail": 0,
    "last_error": "openai-fast: rejected: topics not grounded in the repository: ['gguf']",
-   "last_ok": "2026-12-04T05:43:50+00:00",
-   "lat": 5732,
-   "ok": 87,
+   "last_ok": "2026-12-07T16:06:06+00:00",
+   "lat": 5695,
+   "ok": 106,
    "streak": 0
   }
  },
@@ -224,7 +224,7 @@
    "today": 0
   },
   {
-   "avg_ms": 5732,
+   "avg_ms": 5695,
    "bad": 1,
    "configured": true,
    "cooldown": false,
@@ -232,11 +232,11 @@
    "discover_error": "",
    "fail": 0,
    "last_error": "openai-fast: rejected: topics not grounded in the repository: ['gguf']",
-   "last_ok": "2026-12-04T05:43:50+00:00",
+   "last_ok": "2026-12-07T16:06:06+00:00",
    "name": "pollinations",
-   "ok": 87,
+   "ok": 106,
    "open_weight": true,
-   "today": 20
+   "today": 19
   },
   {
    "avg_ms": 0,
@@ -314,5 +314,5 @@
    "today": 0
   }
  ],
- "updated": "2026-12-04T05:43:52+00:00"
+ "updated": "2026-12-07T16:06:08+00:00"
 }
