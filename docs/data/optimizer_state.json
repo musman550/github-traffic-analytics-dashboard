@@ -1,21 +1,23 @@
 {
- "ai_calls": 19,
- "api_calls": 77,
+ "ai_calls": 17,
+ "api_calls": 102,
  "counts": {
   "ai": 10,
-  "applied": 10,
+  "applied": 6,
   "checked": 10,
-  "prs": 5,
+  "prs": 6,
   "rules": 0,
-  "skipped": 0
+  "skipped": 4
  },
  "enabled": true,
- "last_run": "2026-12-07T16:06:08+00:00",
+ "last_run": "2026-12-10T20:12:38+00:00",
  "mode": "live",
  "notes": [
-  "auto-merged musman550/talashly#1",
-  "auto-merged musman550/girlfriend-automate#13",
-  "reverted talashly-monitor (views 32 -> 0)"
+  "auto-merged musman550/hex-encoder-and-decoder#1",
+  "auto-merged musman550/remove-duplicate-lines#1",
+  "auto-merged musman550/word-counter#1",
+  "auto-merged musman550/base64-encoder-and-decoder#1",
+  "auto-merged musman550/ai-calling-agent-top-free#16"
  ],
  "providers_configured": [
   "github-models",
