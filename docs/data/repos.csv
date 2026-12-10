@@ -1,12 +1,12 @@
 name,url,views_7d,views_30d,views_since_tracking,clones_30d,unique_visitors_14d,stars,forks,language,license,last_push,score,tier
 talashly,https://github.com/musman550/talashly,0,100,100,1709,2,0,0,Python,MIT,2026-12-07,958.5,top
-github-traffic-analytics-dashboard,https://github.com/musman550/github-traffic-analytics-dashboard,4,15,15,818,6,0,0,Python,MIT,2026-12-08,436.0,top
+github-traffic-analytics-dashboard,https://github.com/musman550/github-traffic-analytics-dashboard,4,15,15,818,6,0,0,Python,MIT,2026-12-09,436.0,top
 musman550.github.io,https://github.com/musman550/musman550.github.io,2,4,4,782,1,0,0,HTML,,2026-12-09,397.0,top
-musfiraai-mcp-server,https://github.com/musman550/musfiraai-mcp-server,0,2,3,692,1,0,0,Python,,2026-12-09,350.0,top
-musfira-ai-repo-bot,https://github.com/musman550/musfira-ai-repo-bot,0,2,9,581,0,0,0,Python,MIT,2026-12-08,292.5,top
+musfiraai-mcp-server,https://github.com/musman550/musfiraai-mcp-server,0,2,3,692,1,0,0,Python,,2026-12-10,350.0,top
+musfira-ai-repo-bot,https://github.com/musman550/musfira-ai-repo-bot,0,2,9,581,0,0,0,Python,MIT,2026-12-09,292.5,top
 musfiraai-free-tools,https://github.com/musman550/musfiraai-free-tools,0,10,10,409,2,0,0,HTML,MIT,2026-12-08,218.5,top
 girlfriend-automate,https://github.com/musman550/girlfriend-automate,2,31,31,298,6,0,0,Kotlin,MIT,2026-12-07,192.0,top
-musfira-oracle-status,https://github.com/musman550/musfira-oracle-status,0,4,4,245,0,0,0,Shell,,2026-12-09,126.5,top
+musfira-oracle-status,https://github.com/musman550/musfira-oracle-status,0,4,4,245,0,0,0,Shell,,2026-12-10,126.5,top
 talashly-monitor,https://github.com/musman550/talashly-monitor,0,36,36,151,0,0,0,Shell,,2026-11-23,111.5,top
 musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien,https://github.com/musman550/musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien,1,13,13,116,5,1,0,HTML,MIT,2026-11-20,84.0,top
 musfiraai-mcp,https://github.com/musman550/musfiraai-mcp,0,2,2,158,0,0,0,JavaScript,,2026-11-23,81.0,top
@@ -65,7 +65,7 @@ musfira-ai-upcoming-deprecation-of-selected-github-copilot-models-in-mi,https://
 musfira-ai-copilot-code-review-dependency-vulnerability-and-license-com,https://github.com/musman550/musfira-ai-copilot-code-review-dependency-vulnerability-and-license-com,0,0,0,77,0,0,0,HTML,MIT,2026-12-04,38.5,top
 slug-generator,https://github.com/musman550/slug-generator,1,1,1,70,1,0,0,HTML,MIT,2026-12-03,38.0,top
 reverse-text,https://github.com/musman550/reverse-text,0,2,2,63,2,0,0,HTML,MIT,2026-12-03,37.5,top
-text-to-binary,https://github.com/musman550/text-to-binary,0,1,1,68,1,0,0,HTML,MIT,2026-12-03,37.0,mid
+text-to-binary,https://github.com/musman550/text-to-binary,0,1,1,73,0,0,0,HTML,MIT,2026-12-03,37.5,mid
 musfira-ai-targeted-organization-model-rules-are-closing-down,https://github.com/musman550/musfira-ai-targeted-organization-model-rules-are-closing-down,1,1,1,67,1,0,0,Python,MIT,2026-12-02,36.5,mid
 musfira-ai-gemini-4-hydrogen-in-github-copilot,https://github.com/musman550/musfira-ai-gemini-4-hydrogen-in-github-copilot,0,0,0,72,0,0,0,HTML,MIT,2026-11-15,36.0,mid
 musfira-ai-selected-models-in-github-copilot-deprecated,https://github.com/musman550/musfira-ai-selected-models-in-github-copilot-deprecated,5,25,35,14,2,0,0,HTML,MIT,2026-10-04,36.0,mid
@@ -178,7 +178,6 @@ musfira-ai-training-a-coding-model-to-paint-watercolours-with-trl-and-o,https://
 musfira-ai-aa-is-getting-ridiculous-now-zero-open-weights-in-the-most-a,https://github.com/musman550/musfira-ai-aa-is-getting-ridiculous-now-zero-open-weights-in-the-most-a,0,0,0,17,0,0,0,HTML,MIT,2026-10-28,8.5,mid
 musfira-ai-ft-corporate-america-rejects-overpriced-frontier-embraces-op,https://github.com/musman550/musfira-ai-ft-corporate-america-rejects-overpriced-frontier-embraces-op,0,0,0,17,0,0,0,HTML,MIT,2026-10-04,8.5,mid
 musfira-ai-github-enterprise-now-includes-access-to-github-copilot,https://github.com/musman550/musfira-ai-github-enterprise-now-includes-access-to-github-copilot,0,1,1,15,0,0,0,HTML,MIT,2026-11-01,8.5,mid
-musfira-ai-llamacpp-on-the-stage,https://github.com/musman550/musfira-ai-llamacpp-on-the-stage,0,2,2,9,1,0,0,HTML,MIT,2026-10-08,8.5,mid
 musfira-ai-m5-ultra-80core-glm-53-flash-on-dwarfstar-speeds,https://github.com/musman550/musfira-ai-m5-ultra-80core-glm-53-flash-on-dwarfstar-speeds,0,1,1,15,0,0,0,HTML,MIT,2026-10-04,8.5,mid
 musfira-ai-minimax-m31-flash-released-model-weights-oct-23,https://github.com/musman550/musfira-ai-minimax-m31-flash-released-model-weights-oct-23,0,0,0,17,0,0,0,HTML,MIT,2026-10-19,8.5,mid
 musfira-ai-pewdiepie-getting-banned-twice-by-openai-while-making-a-loca,https://github.com/musman550/musfira-ai-pewdiepie-getting-banned-twice-by-openai-while-making-a-loca,1,1,1,11,1,0,0,HTML,MIT,2026-10-06,8.5,mid
@@ -209,6 +208,7 @@ musfira-ai-github-copilot-weekly-releases-august-31,https://github.com/musman550
 musfira-ai-github-desktop-adds-short-lived-authentication-tokens,https://github.com/musman550/musfira-ai-github-desktop-adds-short-lived-authentication-tokens,0,0,0,15,0,0,0,HTML,MIT,2026-11-03,7.5,mid
 musfira-ai-i-benchmark-dflash-2-pr-build-in-llamacpp-on-qwen-38-27b-aga,https://github.com/musman550/musfira-ai-i-benchmark-dflash-2-pr-build-in-llamacpp-on-qwen-38-27b-aga,0,0,0,15,0,0,0,HTML,MIT,2026-10-04,7.5,mid
 musfira-ai-kitten-tts-2-new-open-source-sota-158-bit-tts-cpu-only-with,https://github.com/musman550/musfira-ai-kitten-tts-2-new-open-source-sota-158-bit-tts-cpu-only-with,0,2,3,11,0,0,0,HTML,MIT,2026-10-22,7.5,mid
+musfira-ai-llamacpp-on-the-stage,https://github.com/musman550/musfira-ai-llamacpp-on-the-stage,0,2,2,11,0,0,0,HTML,MIT,2026-10-08,7.5,mid
 musfira-ai-new-benchmark-the-struggle-bench,https://github.com/musman550/musfira-ai-new-benchmark-the-struggle-bench,0,0,0,15,0,0,0,HTML,MIT,2026-10-04,7.5,mid
 musfira-ai-someone-is-running-qwen-27b-at-20-toks-on-a-jailbroken-ps5s,https://github.com/musman550/musfira-ai-someone-is-running-qwen-27b-at-20-toks-on-a-jailbroken-ps5s,0,0,2,15,0,0,0,HTML,MIT,2026-10-14,7.5,mid
 musfira-ai-stepfun-step-5-preview-released-600b27b-1m-context,https://github.com/musman550/musfira-ai-stepfun-step-5-preview-released-600b27b-1m-context,0,0,0,15,0,0,0,HTML,MIT,2026-10-15,7.5,mid
@@ -262,7 +262,7 @@ musfira-ai-swift-15-27b-swift-qwen-just-got-faster,https://github.com/musman550/
 musfira-ai-updates-to-github-secret-scanning,https://github.com/musman550/musfira-ai-updates-to-github-secret-scanning,0,0,0,11,0,0,0,HTML,MIT,2026-10-22,5.5,mid
 musfira-ai-add-glm-53-flash-glm5-next-support-by-timkhronos-pull-reques,https://github.com/musman550/musfira-ai-add-glm-53-flash-glm5-next-support-by-timkhronos-pull-reques,0,1,1,8,0,0,0,HTML,MIT,2026-10-04,5.0,mid
 musfira-ai-download-github-code-quality-license-usage-as-a-csv,https://github.com/musman550/musfira-ai-download-github-code-quality-license-usage-as-a-csv,0,0,0,10,0,0,0,HTML,MIT,2026-10-16,5.0,low
-musfira-ai-i-developed-my-own-quantized-llm-from-scratch-trained-on-30b,https://github.com/musman550/musfira-ai-i-developed-my-own-quantized-llm-from-scratch-trained-on-30b,0,2,2,6,0,0,0,HTML,MIT,2026-10-04,5.0,low
+musfira-ai-i-developed-my-own-quantized-llm-from-scratch-trained-on-30b,https://github.com/musman550/musfira-ai-i-developed-my-own-quantized-llm-from-scratch-trained-on-30b,0,2,2,6,0,0,0,HTML,MIT,2026-10-04,5.0,mid
 musfira-ai-last-week-some-of-south-koreas-biggest-banks-were-hit-by-a-c,https://github.com/musman550/musfira-ai-last-week-some-of-south-koreas-biggest-banks-were-hit-by-a-c,0,0,0,10,0,0,0,HTML,MIT,2026-10-08,5.0,low
 musfira-ai-microsoftmage-vl-cowork-hugging-face,https://github.com/musman550/musfira-ai-microsoftmage-vl-cowork-hugging-face,0,0,0,10,0,0,0,HTML,MIT,2026-10-31,5.0,low
 musfira-ai-minimax-m31-flash-is-coming,https://github.com/musman550/musfira-ai-minimax-m31-flash-is-coming,0,0,1,10,0,0,0,HTML,MIT,2026-10-19,5.0,low
@@ -326,4 +326,5 @@ musfira-ai-remediate-code-quality-findings-with-agentic-autofix,https://github.c
 musfira-ai-github-copilot-weekly-releases-september-7,https://github.com/musman550/musfira-ai-github-copilot-weekly-releases-september-7,0,0,0,4,0,0,0,HTML,MIT,2026-10-04,2.0,low
 musfira-ai-so-relevant,https://github.com/musman550/musfira-ai-so-relevant,0,1,1,2,0,0,0,HTML,MIT,2026-10-04,2.0,low
 musfira-ai-refreshed-repository-pull-requests-page-in-public-preview,https://github.com/musman550/musfira-ai-refreshed-repository-pull-requests-page-in-public-preview,0,0,0,3,0,0,0,HTML,MIT,2026-10-04,1.5,low
+musfira-ai-dependabot-alerts-now-pause-on-inactive-repositories,https://github.com/musman550/musfira-ai-dependabot-alerts-now-pause-on-inactive-repositories,0,0,0,0,0,0,0,HTML,MIT,2026-12-09,0.0,low
 sort-numbers,https://github.com/musman550/sort-numbers,0,0,0,0,0,0,0,HTML,MIT,2026-12-08,0.0,low
