@@ -1,6 +1,6 @@
 # GitHub Traffic Analytics Dashboard
 
-> Free, open-source dashboard that stores GitHub repository traffic (views, clones, referrers, stars) permanently, beyond GitHub's 14-day limit. Public repositories only, no login. Data through 2026-12-08, updated 2026-12-10.
+> Free, open-source dashboard that stores GitHub repository traffic (views, clones, referrers, stars) permanently, beyond GitHub's 14-day limit. Public repositories only, no login. Data through 2026-12-09, updated 2026-12-11.
 
 ## Pages
 - [Dashboard](https://musman550.github.io/github-traffic-analytics-dashboard/): overview, trends, sources, repositories, insights, links, comments
@@ -25,22 +25,22 @@
 - [Atom feed](https://musman550.github.io/github-traffic-analytics-dashboard/feed.xml): weekly reports
 
 ## Key facts
-- Tracked public repositories: 329
-- Last 30 days: 620 views, 15824 clones. Stars: 7. Forks: 0.
+- Tracked public repositories: 333
+- Last 30 days: 621 views, 15675 clones. Stars: 7. Forks: 0.
 - Source of data: GitHub REST API traffic endpoints (https://docs.github.com/rest/metrics/traffic)
 - GitHub keeps only 14 days of traffic and the top 10 referrers/paths; this project stores every day.
 
 ## Top repositories by score
-- talashly: 100 views, 1709 clones, 0 stars (30 days) - https://github.com/musman550/talashly
-- github-traffic-analytics-dashboard: 15 views, 818 clones, 0 stars (30 days) - https://github.com/musman550/github-traffic-analytics-dashboard
-- musman550.github.io: 4 views, 782 clones, 0 stars (30 days) - https://github.com/musman550/musman550.github.io
-- musfiraai-mcp-server: 2 views, 692 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-mcp-server
-- musfira-ai-repo-bot: 2 views, 581 clones, 0 stars (30 days) - https://github.com/musman550/musfira-ai-repo-bot
-- musfiraai-free-tools: 10 views, 409 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-free-tools
-- girlfriend-automate: 31 views, 298 clones, 0 stars (30 days) - https://github.com/musman550/girlfriend-automate
-- musfira-oracle-status: 4 views, 245 clones, 0 stars (30 days) - https://github.com/musman550/musfira-oracle-status
+- talashly: 100 views, 1729 clones, 0 stars (30 days) - https://github.com/musman550/talashly
+- github-traffic-analytics-dashboard: 15 views, 827 clones, 0 stars (30 days) - https://github.com/musman550/github-traffic-analytics-dashboard
+- musman550.github.io: 4 views, 818 clones, 0 stars (30 days) - https://github.com/musman550/musman550.github.io
+- musfiraai-mcp-server: 2 views, 636 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-mcp-server
+- musfira-ai-repo-bot: 2 views, 568 clones, 0 stars (30 days) - https://github.com/musman550/musfira-ai-repo-bot
+- musfiraai-free-tools: 10 views, 432 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-free-tools
+- girlfriend-automate: 31 views, 297 clones, 0 stars (30 days) - https://github.com/musman550/girlfriend-automate
+- musfira-oracle-status: 4 views, 243 clones, 0 stars (30 days) - https://github.com/musman550/musfira-oracle-status
 - talashly-monitor: 36 views, 151 clones, 0 stars (30 days) - https://github.com/musman550/talashly-monitor
-- musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien: 13 views, 116 clones, 1 stars (30 days) - https://github.com/musman550/musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien
+- musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien: 14 views, 116 clones, 1 stars (30 days) - https://github.com/musman550/musfira-ai-daisyrose-27b-pushing-the-frontier-of-post-training-efficien
 
 ## FAQ
 
@@ -72,7 +72,7 @@ Yes. It is open source under the MIT license: fork github.com/musman550/github-t
 Only the repository owner can change the code and data. The main branch is protected, forks cannot write to it, and the site runs under a strict content-security policy.
 
 ### How many repositories are tracked right now?
-329 public repositories, with data through 2026-12-08.
+333 public repositories, with data through 2026-12-09.
 
 ### Can I see who visited my GitHub repository?
 No. GitHub's traffic data is aggregate only: counts of views and clones, unique-visitor estimates and referrer sites. It does not identify individual visitors.
