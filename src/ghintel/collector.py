@@ -32,10 +32,19 @@ def cadence_for(st, today, cfg):
 
 
 def is_due(rid, today, state, cfg, force=False):
+    """Active repos daily. Others follow a phase-locked schedule (day number modulo cadence, offset by a stable
+    hash) so the load stays evenly spread forever, even after a full refresh synchronised every repo.
+    A repo is never left longer than cadence+1 days (GitHub keeps a 14-day window)."""
     st = state.get(rid)
     if force or not st or "f" not in st:
         return True
-    return (today - dt.date.fromisoformat(st["f"])).days >= cadence_for(st, today, cfg)
+    gap = (today - dt.date.fromisoformat(st["f"])).days
+    c = cadence_for(st, today, cfg)
+    if c <= 1:
+        return gap >= 1
+    if gap > c:
+        return True
+    return gap >= 2 and (today.toordinal() - _h(rid)) % c == 0
 
 
 def merge_days(dst, entries):
@@ -139,11 +148,7 @@ def collect(cfg):
                 }
             else:
                 per_repo.pop(name, None)
-            # spread first-time fetches over the cadence window so idle repos do not all fall due on the
-            # same day; afterwards the period stays exactly `cad` days
-            cad = cadence_for(st, today, cfg)
-            first = "f" not in st
-            st["f"] = (today - dt.timedelta(days=_h(name) % cad if (first and cad > 1) else 0)).isoformat()
+            st["f"] = today.isoformat()
             fetched += 1
         except RateGuard as e:
             partial = True

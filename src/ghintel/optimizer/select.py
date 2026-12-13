@@ -35,7 +35,7 @@ def priority(r, cls):
     return round(need * 0.6 + tier + min(20, math.log1p(r["v30"]) * 4) + (15 if cls == "product" else 0), 1)
 
 
-def select(cfg, repos, log, today, limit=None, only=None):
+def select(cfg, repos, log, today, limit=None, only=None, owner=None):
     o = cfg["optimizer"]
     limit = limit or o["max_repos_per_run"]
     out = []
@@ -44,6 +44,8 @@ def select(cfg, repos, log, today, limit=None, only=None):
         if only and n != only:
             continue
         if n in o["exclude"] or r["fork"] or r["archived"]:
+            continue
+        if n.lower().endswith(".github.io") or (owner and n.lower() == owner.lower()):  # user site + profile README repo
             continue
         lt, src = last_touch(log, n)
         wait = o.get("rules_cooldown_days", 3) if src == "rules" else o["cooldown_days"]  # let AI redo rule-only work soon

@@ -313,7 +313,7 @@ def changelog_body(base):
     for v, d, items in CHANGELOG:
         out += f'<h2>{e(v)} <span class="mut" style="font-weight:400;font-size:14px"><time datetime="{d}">{d}</time></span></h2><ul>' + \
                "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
-    return out + f'<p class="note">Release notes are also published on <a href="https://github.com/musman550/github-traffic-analytics-dashboard/releases" rel="noopener">GitHub Releases</a>.</p>'
+    return out + '<p class="note">Release notes are also published on <a href="https://github.com/musman550/github-traffic-analytics-dashboard/releases" rel="noopener">GitHub Releases</a>.</p>'
 
 
 def changelog_md():
@@ -353,7 +353,7 @@ def repositories_body(cfg, s, base):
     t = s["totals"]
     return (f'<p class="lead">All {t["repos"]:,} public repositories with their GitHub description, language, stars and views in the last 30 days. '
             f'Use the <a href="{base}#repos">interactive table</a> to search, filter and compare.</p>'
-            f'<div class="wrapx"><table><thead><tr><th>Repository</th><th>Language</th><th>Stars</th><th>Views 30d</th><th>Last push</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<div class="wrapx"><table><thead><tr><th>Repository</th><th>Language</th><th>Stars</th><th>Views 30d</th><th>Last push</th><th><span class="sr">Details</span></th></tr></thead><tbody>{rows}</tbody></table></div>'
             f'<p class="note">Data through {e(s["last_data_day"])}. Private repositories are never included.</p>')
 
 
@@ -403,7 +403,7 @@ def optimizer_body(cfg, state, ost, log, base):
             f'<h2>Safety net</h2><p>Metadata changes are logged with before and after values. After {o["evaluate_after_days"]} days the dashboard compares views before and after; if views fell by more than {int(o["drop_threshold"] * 100)}% and the repository had at least {o["min_baseline_views"]} views, the change is rolled back automatically. With less traffic the change is kept because there is not enough data to judge.</p>'
             f'<h2>AI providers</h2><p class="note">Last run: {e(last or "none yet")} UTC.</p>'
             + (f'<div class="wrapx"><table><thead><tr><th>Provider</th><th>Models</th><th>Configured</th><th>Successful</th><th>Failed</th><th>Avg latency</th><th>Today</th></tr></thead><tbody>{prov}</tbody></table></div>' if prov else '<p>No run recorded yet.</p>')
-            + f'<h2>Recent changes</h2>'
+            + '<h2>Recent changes</h2>'
             + (f'<div class="wrapx"><table><thead><tr><th>Date</th><th>Repository</th><th>Type</th><th>Changed</th><th>Source</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table></div>' if rows else '<p>No changes have been applied yet.</p>')
             + f'<p class="note">See also the <a href="{base}methodology/">methodology</a> and <a href="{base}status/">status page</a>.</p>')
 

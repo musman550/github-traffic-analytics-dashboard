@@ -290,7 +290,8 @@ class Router:
                     st["last_error"] = f"{model}: empty reply {snip}"[:240]
                     errors.append(f"{p['name']}/{model}: empty reply")
                     if isinstance(data, str):  # plain text instead of an API reply = stub or proxy, not a model
-                        self._fail(p, f"not an API reply: {snip}", 1800)
+                        st["stubs"] = st.get("stubs", 0) + 1
+                        self._fail(p, f"not an API reply: {snip}", 7 * 86400 if st["stubs"] >= 3 else 1800)
                         break
                     continue
                 if status == 200 and text:
@@ -310,6 +311,7 @@ class Router:
                     if problem is None:
                         st["ok"] += 1
                         st["streak"] = 0
+                        st["stubs"] = 0
                         st["lat"] = int((st["lat"] * (st["ok"] - 1) + ms) / st["ok"]) if st["ok"] else ms
                         st["last_ok"] = dt.datetime.fromtimestamp(self.now(), dt.timezone.utc).isoformat(timespec="seconds")
                         meta = {"provider": p["name"], "model": model, "latency_ms": ms, "cached": False,

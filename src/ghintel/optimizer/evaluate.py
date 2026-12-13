@@ -1,6 +1,6 @@
 """Close the loop: follow README pull requests, auto-merge quiet ones, and roll back metadata
 changes that were followed by a clear traffic drop."""
-import datetime as dt
+import datetime as dt, time
 
 
 def views_between(series, repo, start, end):
@@ -19,6 +19,11 @@ def refresh_prs(gw, log, ocfg, today):
         if e.get("mode") != "live" or not r or r.get("status") != "pending":
             continue
         data, _ = gw.get(f"/repos/{r['repo']}/pulls/{r['number']}")
+        for _try in range(3):  # GitHub computes mergeability lazily: the first read is often null
+            if not data or data.get("mergeable") is not None or data.get("merged") or data.get("state") == "closed":
+                break
+            time.sleep(3)
+            data, _ = gw.get(f"/repos/{r['repo']}/pulls/{r['number']}")
         if not data:
             continue
         if data.get("merged"):
@@ -28,11 +33,15 @@ def refresh_prs(gw, log, ocfg, today):
         else:
             age = (today - dt.date.fromisoformat(r["opened"])).days
             days = ocfg.get("auto_merge_days", 0)
-            if days and age >= days and data.get("mergeable") is True:
+            if days and age >= days and data.get("mergeable") is not False:
                 code, _ = gw.send("PUT", f"/repos/{r['repo']}/pulls/{r['number']}/merge", {"merge_method": "squash"})
                 if code == 200:
                     r["status"], r["closed"] = "merged", today.isoformat()
                     notes.append(f"auto-merged {r['repo']}#{r['number']}")
+            elif days and age >= days and data.get("mergeable") is False:  # conflicts: close quietly, allow a fresh proposal
+                gw.send("PATCH", f"/repos/{r['repo']}/pulls/{r['number']}", {"state": "closed"})
+                r["status"], r["closed"] = "stale", today.isoformat()
+                notes.append(f"closed conflicting {r['repo']}#{r['number']}")
     return notes
 
 

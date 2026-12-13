@@ -196,8 +196,8 @@ def footer(cfg, prof, s):
 <div><strong>{e(cfg['site_name'])}</strong>
 <p>Permanent history of GitHub views, clones, referrers and stars for public repositories. Open source, free and login-free.</p>
 <p class="mut">Built and maintained by {who}{co}.</p></div>
-<div><h3>Dashboard</h3><ul>{''.join(f'<li><a href="{base}#{k}">{v}</a></li>' for k, v in NAV)}</ul></div>
-<div><h3>Resources</h3><ul>
+<div><h2 class="fh">Dashboard</h2><ul>{''.join(f'<li><a href="{base}#{k}">{v}</a></li>' for k, v in NAV)}</ul></div>
+<div><h2 class="fh">Resources</h2><ul>
 <li><a href="{base}about/">About</a></li><li><a href="{base}methodology/">Methodology</a></li>
 <li><a href="{base}faq/">FAQ</a></li><li><a href="{base}guides/">Guides</a></li><li><a href="{base}reports/">Weekly reports</a></li>
 <li><a href="{base}repositories/">All repositories</a></li><li><a href="{base}status/">Status</a></li><li><a href="{base}optimizer/">Optimizer</a></li><li><a href="{base}changelog/">Changelog</a></li>
@@ -205,7 +205,7 @@ def footer(cfg, prof, s):
 <li><a href="{base}feed.xml">Atom feed</a></li><li><a href="{base}llms.txt">llms.txt</a></li><li><a href="{base}sitemap.xml">Sitemap</a></li>
 <li><a href="https://github.com/{cfg['repo_full_name']}" rel="noopener">Source code</a></li>
 <li><a href="https://github.com/{cfg['repo_full_name']}/discussions" rel="noopener">Discussions</a></li></ul></div>
-<div><h3>Connect</h3><ul>{gh}{links}</ul></div>
+<div><h2 class="fh">Connect</h2><ul>{gh}{links}</ul></div>
 </div>
 <div class="wrap fbar"><span>&copy; {dt.date.today().year} {who}. MIT licensed.</span>
 <span>Data through {e(s['last_data_day'])} &middot; updated {e(s['generated'][:10])} UTC</span>

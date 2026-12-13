@@ -66,4 +66,7 @@ def run(cfg):
     from .content import weekly_reports
     items = compute(s, load("docs/data/health.json", {}), weekly_reports(s), cfg["site_url"],
                     load("docs/data/optimizer_state.json"), load("docs/data/optimizer_log.json", []))
-    print(f"alerts: {len(items)} candidate(s), {deliver(cfg, items)} sent")
+    sent = deliver(cfg, items)
+    closed = notify.close_stale_alerts(cfg["repo_full_name"], cfg.get("notifications", {}).get("auto_close_days", 14)) \
+        if cfg.get("notifications", {}).get("issues") else 0
+    print(f"alerts: {len(items)} candidate(s), {sent} sent, {closed} old alert issue(s) closed")

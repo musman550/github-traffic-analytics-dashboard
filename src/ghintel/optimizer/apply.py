@@ -1,5 +1,5 @@
 """Write changes back to GitHub: metadata directly (logged, reversible) and README text through pull requests."""
-import base64, datetime as dt, re
+import base64, re
 from .generate import is_junk_topic, weak_description
 
 

@@ -2,7 +2,7 @@
 import datetime as dt, math
 from collections import Counter
 from .insights import build_insights, seo_audit
-from .store import load, save, today_utc
+from .store import load, save
 
 D = "docs/data"
 

@@ -167,8 +167,8 @@ class CadencePeriod(unittest.TestCase):
                 os.environ.pop("GHINTEL_TODAY", None)
                 os.chdir(cwd)
         gaps = [(b - a).days for a, b in zip(days, days[1:])]
-        self.assertLessEqual(max(gaps), 3, gaps)           # never longer than 3 days (safe: window is 14)
-        self.assertTrue(all(g == 3 for g in gaps[1:]), gaps)  # stable period after the first spread-out fetch
+        self.assertLessEqual(max(gaps), 4, gaps)           # never longer than cadence+1 (safe: window is 14)
+        self.assertTrue(all(g == 3 for g in gaps[1:]), gaps)  # phase-locked: stable period after alignment
 
 
 class Alerts(unittest.TestCase):
@@ -253,3 +253,22 @@ class RootSite(unittest.TestCase):
         except ImportError:
             pass
         json.loads(f["index.html"].split('application/ld+json">')[1].split("</script>")[0])
+
+
+class CadenceSpread(unittest.TestCase):
+    def test_full_refresh_does_not_create_a_three_day_herd(self):
+        from ghintel import collector
+        names = [f"repo-{i}" for i in range(300)]
+        state = {n: {"s": "2026-10-25", "f": "2026-11-01"} for n in names}  # a full refresh synchronised everyone (all idle)
+        per_day, last_fetch = [], {n: dt.date(2026, 11, 1) for n in names}
+        for i in range(2, 22):
+            d = dt.date(2026, 11, 1) + dt.timedelta(days=i - 1)
+            due = [n for n in names if collector.is_due(n, d, state, CFG)]
+            for n in due:
+                state[n]["f"] = d.isoformat()
+                self.assertLessEqual((d - last_fetch[n]).days, 4, "a repo waited too long")
+                last_fetch[n] = d
+            per_day.append(len(due))
+        steady = per_day[6:]
+        self.assertLessEqual(max(steady), 0.5 * len(names), per_day)   # ideal is a third
+        self.assertGreaterEqual(min(steady), 0.2 * len(names), per_day)

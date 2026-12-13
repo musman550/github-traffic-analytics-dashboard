@@ -3,7 +3,7 @@ import datetime as dt, os
 from ..ai.router import Router
 from ..github_client import GH, RateGuard
 from ..store import load, save, today_utc
-from . import apply as A, context as X, evaluate as E, generate as G, select as S
+from . import apply as A, context as X, evaluate as E, generate as G, privacy as P, select as S
 
 D = "docs/data"
 
@@ -36,13 +36,20 @@ def run(cfg, dry=None, limit=None, only=None, rules_only=None):
     website = next((l["url"] for l in prof.get("links", []) if l["kind"] == "website"), "")
 
     gh = GH(min_remaining=cfg["min_rate_remaining"], sleep=0.2)
+    try:  # names of the owner's private repositories (never to be repeated in public text)
+        private = {r["name"].lower() for r in gh.paginate("/user/repos", {"per_page": 100, "affiliation": "owner", "visibility": "private"})}
+    except Exception:
+        private = set()
     router = Router(cfg, state, cache)
     notes_run, counts = [], {"checked": 0, "applied": 0, "prs": 0, "skipped": 0, "ai": 0, "rules": 0}
     try:
         if not dry:
             notes_run += E.refresh_prs(gh, log, o, today)
             notes_run += E.evaluate_changes(gh, log, series, o, today)
-        picks = S.select(cfg, summary["repos"], log, today, limit, only)
+        sc = P.scrub(cache, log, private)
+        if any(sc):
+            notes_run.append(f"scrubbed {sc[0]} cache entries and {sc[1]} previews that mentioned a private repository")
+        picks = S.select(cfg, summary["repos"], log, today, limit, only, owner)
         print(f"optimizer: mode={'DRY-RUN' if dry else 'LIVE'} candidates={len(picks)} "
               f"providers={[p['name'] for p in router.ordered()] or 'none (rules only)'}")
         for prio, name, cls, r in picks:
@@ -59,6 +66,9 @@ def run(cfg, dry=None, limit=None, only=None, rules_only=None):
                         prop["description"] = rd
                     prop["topics"] = prop["topics"][:o.get("generated_max_new_topics", 0)] if prop["source"].startswith("ai:") else []
                 ranked = X.rank_topics(gh, [t for t in prop.get("topics", []) if t not in ctx["topics"]], topic_stats, today)
+                prop, redacted = P.redact(prop, private)
+                notes += redacted
+                ranked = [t for t in ranked if t in prop.get("topics", ranked)] if redacted else ranked
                 ch = A.metadata_changes(ctx, prop, ranked, o)
                 entry = {"id": f"{today}:{name}", "repo": name, "owner": owner, "date": today.isoformat(), "class": cls,
                          "mode": "dry" if dry else "live", "source": prop["source"], "priority": prio, "notes": notes,
@@ -110,6 +120,7 @@ def run(cfg, dry=None, limit=None, only=None, rules_only=None):
                 notes_run.append(f"{name}: {type(e).__name__}: {e}")
                 print(f"  {name}: error {type(e).__name__}: {e}")
     finally:
+        P.scrub(cache, log, private)
         router.trim_cache()
         state["status"] = router.status()
         state["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
