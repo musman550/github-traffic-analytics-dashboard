@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.2.0 - 2026-12-12
+- Full project audit: fetch scheduling is now phase-locked so a full refresh no longer causes a burst of API calls every third day (peak load about 43% lower)
+- README pull requests: GitHub's lazily computed mergeable flag is polled, so auto-merge works; conflicting pull requests are closed as stale and may be proposed again
+- Privacy guard: generated text, caches and logs never repeat the name of a private repository; user-site and profile repositories are never optimized
+- Providers that keep returning stub replies are benched for a week; old alert issues are closed automatically
+- Stricter pre-publish audit (unique titles and descriptions, JSON-LD required fields, heading order), accessibility fixes, lint in CI and test coverage raised from 63% to above 80%
+
+## 5.1.0 - 2026-11-20
+- Host-root site: robots.txt, llms.txt, sitemap index and security.txt for the github.io domain, updated daily
+
 ## 5.0.0 - 2026-11-15
 - AI optimizer: improves repository descriptions and topics and proposes README summaries by pull request
 - Multi-provider router for open-weight models (keyless OVHcloud and Pollinations tiers, plus Groq, Cerebras, GitHub Models, OpenRouter, Hugging Face, Mistral, Cloudflare when keys exist) with cooldowns, daily budgets, caching, stub detection and automatic fallback to rules

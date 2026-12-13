@@ -21,9 +21,10 @@
   },
   "notifications": {
     "issues": true,
-    "telegram": true
+    "telegram": true,
+    "auto_close_days": 14
   },
-  "version": "5.1.0",
+  "version": "5.2.0",
   "optimizer": {
     "enabled": true,
     "max_repos_per_run": 10,

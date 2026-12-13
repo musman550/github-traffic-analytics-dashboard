@@ -432,3 +432,68 @@ class RouterRobustness(unittest.TestCase):
         by = {p["name"]: p for p in out["providers"]}
         self.assertEqual(by["groq"]["tests"][0]["status"], 200)
         self.assertEqual(by["cerebras"]["skipped"], "no key configured")
+
+
+class PrivacyGuardTests(unittest.TestCase):
+    def test_redact_drops_parts_that_mention_private_repos_and_scrub_cleans_cache_and_log(self):
+        from ghintel.optimizer import privacy as P
+        names = {"secret-repo"}
+        prop = {"description": "Tool backed by secret-repo storage", "topics": ["docker", "secret-repo"], "summary": "Fine summary.",
+                "faq": [{"q": "Where is status kept?", "a": "In the private secret-repo."}, {"q": "How to run?", "a": "docker compose up"}]}
+        out, notes = P.redact(prop, names)
+        self.assertIsNone(out["description"])
+        self.assertEqual(out["topics"], ["docker"])
+        self.assertEqual(len(out["faq"]), 1)
+        self.assertEqual(out["summary"], "Fine summary.")
+        self.assertTrue(notes)
+        cache = {"a": {"out": {"a": "uses Secret-Repo"}}, "b": {"out": {"a": "harmless"}}}
+        log = [{"readme": {"preview": "see secret-repo"}}, {"readme": {"preview": "ok"}}, {"readme": None}]
+        self.assertEqual(P.scrub(cache, log, names), (1, 1))
+        self.assertEqual(list(cache), ["b"])
+        self.assertEqual(log[1]["readme"]["preview"], "ok")
+
+
+class PullRequestFollowUp(unittest.TestCase):
+    OPEN = {"repo": "o/a", "number": 1, "status": "pending", "opened": "2026-11-10"}
+
+    def test_lazy_mergeable_value_is_polled_until_known_then_merged(self):
+        seq = [{"state": "open", "mergeable": None}, {"state": "open", "mergeable": None}, {"state": "open", "mergeable": True}]
+
+        class GW:
+            sent = []
+            def get(s, path, params=None): return seq.pop(0) if len(seq) > 1 else seq[0], None
+            def send(s, m, p, b=None): s.sent.append((m, p)); return 200, {}
+        gw, log = GW(), [{"mode": "live", "repo": "a", "readme": dict(self.OPEN)}]
+        with mock.patch("time.sleep", lambda s: None):
+            E.refresh_prs(gw, log, OCFG, dt.date(2026, 11, 20))
+        self.assertEqual(log[0]["readme"]["status"], "merged")
+        self.assertEqual(gw.sent, [("PUT", "/repos/o/a/pulls/1/merge")])
+
+    def test_conflicting_pr_is_closed_as_stale_not_declined(self):
+        class GW:
+            sent = []
+            def get(s, path, params=None): return {"state": "open", "mergeable": False}, None
+            def send(s, m, p, b=None): s.sent.append((m, p, b)); return 200, {}
+        gw, log = GW(), [{"mode": "live", "repo": "a", "readme": dict(self.OPEN)}]
+        E.refresh_prs(gw, log, OCFG, dt.date(2026, 11, 20))
+        self.assertEqual(log[0]["readme"]["status"], "stale")
+        self.assertEqual(gw.sent, [("PATCH", "/repos/o/a/pulls/1", {"state": "closed"})])
+        self.assertFalse(S.readme_declined([{"repo": "a", "mode": "live", "date": "2026-11-10", "readme": log[0]["readme"]}], "a", dt.date(2026, 11, 20), 90))
+        self.assertFalse(S.has_open_pr(log, "a"))
+
+
+class InfraAndStubs(unittest.TestCase):
+    def test_user_site_and_profile_repo_are_never_selected(self):
+        repo = lambda n: {"name": n, "audit": {"score": 10}, "tier": "mid", "v30": 0, "fork": False, "archived": False}
+        names = [n for _, n, _, _ in S.select({"optimizer": OCFG}, [repo("octo"), repo("octo.github.io"), repo("tool")], [], dt.date(2026, 11, 20), owner="octo")]
+        self.assertEqual(names, ["tool"])
+
+    def test_repeated_stub_replies_bench_a_provider_for_a_week(self):
+        stub = lambda body: (200, {}, "OK\r\n")
+        h = FakeHTTP({"api.groq.com": stub, "api.cerebras.ai": resp(GOOD)})
+        r = Router(CFG, {}, {}, http=h, env={"GROQ_API_KEY": "k", "CEREBRAS_API_KEY": "k"}, sleep=lambda s: None)
+        for i in range(3):
+            r._st("groq")["cool"] = 0  # pretend the short cooldown elapsed
+            r.dead.discard("groq")
+            r.chat_json("t", "s", f"u{i}")
+        self.assertGreater(r._st("groq")["cool"] - r.now(), 6 * 86400)
