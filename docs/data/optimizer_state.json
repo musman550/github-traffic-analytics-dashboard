@@ -1,27 +1,18 @@
 {
- "ai_calls": 20,
- "api_calls": 102,
+ "ai_calls": 3,
+ "api_calls": 5,
  "counts": {
-  "ai": 8,
-  "applied": 9,
-  "checked": 10,
-  "prs": 8,
+  "ai": 0,
+  "applied": 0,
+  "checked": 2,
+  "prs": 0,
   "rules": 2,
-  "skipped": 1
+  "skipped": 0
  },
  "enabled": true,
- "last_run": "2026-12-14T21:34:43+00:00",
- "mode": "live",
- "notes": [
-  "auto-merged musman550/musfiraai-mcp-server#1",
-  "closed conflicting musman550/musfiraai-free-tools#1",
-  "auto-merged musman550/talashly-monitor#7",
-  "auto-merged musman550/talashly#2",
-  "auto-merged musman550/musfiraai-mcp#12",
-  "auto-merged musman550/musfiraai-cli#7",
-  "auto-merged musman550/reverse-text#1",
-  "auto-merged musman550/slug-generator#1"
- ],
+ "last_run": "2026-12-16T09:44:37+00:00",
+ "mode": "dry",
+ "notes": [],
  "providers_configured": [
   "github-models",
   "ovhcloud",

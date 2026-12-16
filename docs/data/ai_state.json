@@ -64,18 +64,19 @@
    "streak": 0
   },
   "github-models": {
-   "bad": 20,
-   "cool": 1795061941.1515307,
+   "bad": 21,
+   "cool": 1797416016.578846,
    "day": {
-    "d": "2026-11-19",
+    "d": "2026-12-16",
     "n": 1
    },
-   "fail": 3,
+   "fail": 4,
    "last_error": "not an API reply: OK\r\n",
    "last_ok": "",
    "lat": 0,
    "ok": 0,
-   "streak": 3
+   "streak": 4,
+   "stubs": 1
   },
   "groq": {
    "bad": 0,
@@ -151,15 +152,15 @@
    "bad": 1,
    "cool": 0,
    "day": {
-    "d": "2026-12-14",
-    "n": 20
+    "d": "2026-12-16",
+    "n": 2
    },
-   "fail": 0,
-   "last_error": "openai-fast: rejected: topics not grounded in the repository: ['gguf']",
+   "fail": 2,
+   "last_error": "400 openai-fast: {\"success\": false, \"error\": {\"message\": \"invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". must be a valid model na",
    "last_ok": "2026-12-14T21:34:33+00:00",
    "lat": 5369,
    "ok": 143,
-   "streak": 0,
+   "streak": 2,
    "stubs": 0
   }
  },
@@ -196,18 +197,18 @@
   },
   {
    "avg_ms": 0,
-   "bad": 20,
+   "bad": 21,
    "configured": true,
-   "cooldown": false,
+   "cooldown": true,
    "daily_cap": 100,
    "discover_error": "catalog 200: OK\r\n",
-   "fail": 3,
+   "fail": 4,
    "last_error": "not an API reply: OK\r\n",
    "last_ok": "",
    "name": "github-models",
    "ok": 0,
    "open_weight": true,
-   "today": 0
+   "today": 1
   },
   {
    "avg_ms": 10746,
@@ -231,13 +232,13 @@
    "cooldown": false,
    "daily_cap": 40,
    "discover_error": "",
-   "fail": 0,
-   "last_error": "openai-fast: rejected: topics not grounded in the repository: ['gguf']",
+   "fail": 2,
+   "last_error": "400 openai-fast: {\"success\": false, \"error\": {\"message\": \"invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". must be a valid model na",
    "last_ok": "2026-12-14T21:34:33+00:00",
    "name": "pollinations",
    "ok": 143,
    "open_weight": true,
-   "today": 20
+   "today": 2
   },
   {
    "avg_ms": 0,
@@ -315,5 +316,5 @@
    "today": 0
   }
  ],
- "updated": "2026-12-14T21:34:43+00:00"
+ "updated": "2026-12-16T09:44:37+00:00"
 }
