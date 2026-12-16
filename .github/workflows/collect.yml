@@ -56,19 +56,26 @@ jobs:
       - name: Audit generated site (blocks publishing if broken)
         run: python scripts/audit_site.py docs
       - name: Commit data
+        shell: bash
         run: |
-          git config user.name "traffic-bot"
-          git config user.email "traffic-bot@users.noreply.github.com"
-          git add -A docs CHANGELOG.md
-          git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
-          git pull --rebase --autostash -q
-          git push
+          {
+            git config user.name "traffic-bot"
+            git config user.email "traffic-bot@users.noreply.github.com"
+            git add -A docs CHANGELOG.md
+            git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
+            git pull --rebase --autostash -q
+            git push
+          } 2>&1 | tee /tmp/commit.log
       - name: Open an alert issue if this workflow failed
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
-          gh issue create --repo "${{ github.repository }}" --label alert             --title "Collection workflow failed on $(date -u +%F)"             --body "The scheduled collection failed. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. A common cause is an expired GH_PAT token." || true
+          LOG="$(tail -n 25 /tmp/commit.log 2>/dev/null || true)"
+          BODY="See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+          BODY="$BODY"$'\n\nLast git output (empty if the failure happened earlier):\n'"$LOG"
+          gh issue create --repo "${{ github.repository }}" --label alert \
+            --title "Collection workflow failed on $(date -u +%F)" --body "$BODY" || true
       - name: Notify search engines (IndexNow, best effort)
         run: |
           sleep 90
