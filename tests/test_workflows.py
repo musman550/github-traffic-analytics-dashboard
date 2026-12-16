@@ -45,6 +45,7 @@ class WorkflowSafety(unittest.TestCase):
             if "Commit data" in raw:
                 self.assertIn("git add -A docs CHANGELOG.md", raw, name)
                 self.assertIn("--autostash", raw, name)
+                self.assertIn("for attempt in 1 2 3", raw, name)  # pushes are retried (races with other runs)
 
 
 if __name__ == "__main__":

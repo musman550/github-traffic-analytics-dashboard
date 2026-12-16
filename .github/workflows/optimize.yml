@@ -84,8 +84,12 @@ jobs:
             git config user.email "traffic-bot@users.noreply.github.com"
             git add -A docs CHANGELOG.md
             git diff --cached --quiet || git commit -m "optimizer: $(date -u +%F)"
-            git pull --rebase --autostash -q
-            git push
+            pushed=0
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash -q && git push; then pushed=1; break; fi
+              echo "push attempt $attempt failed, retrying"; sleep $((attempt * 15))
+            done
+            [ "$pushed" = 1 ]
           } 2>&1 | tee /tmp/commit.log
       - name: Open an alert issue if this workflow failed
         if: failure()
