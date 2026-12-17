@@ -62,19 +62,19 @@
    "streak": 0
   },
   "github-models": {
-   "bad": 22,
-   "cool": 1797503298.7741005,
+   "bad": 23,
+   "cool": 1798110353.5493822,
    "day": {
     "d": "2026-12-17",
-    "n": 1
+    "n": 2
    },
-   "fail": 5,
+   "fail": 6,
    "last_error": "not an API reply: OK\r\n",
    "last_ok": "",
    "lat": 0,
    "ok": 0,
-   "streak": 5,
-   "stubs": 2
+   "streak": 6,
+   "stubs": 3
   },
   "groq": {
    "bad": 0,
@@ -195,18 +195,18 @@
   },
   {
    "avg_ms": 0,
-   "bad": 22,
+   "bad": 23,
    "configured": true,
    "cooldown": true,
    "daily_cap": 100,
    "discover_error": "catalog 200: OK\r\n",
-   "fail": 5,
+   "fail": 6,
    "last_error": "not an API reply: OK\r\n",
    "last_ok": "",
    "name": "github-models",
    "ok": 0,
    "open_weight": true,
-   "today": 1
+   "today": 2
   },
   {
    "avg_ms": 10746,
@@ -314,5 +314,5 @@
    "today": 0
   }
  ],
- "updated": "2026-12-17T09:58:24+00:00"
+ "updated": "2026-12-17T11:06:11+00:00"
 }
