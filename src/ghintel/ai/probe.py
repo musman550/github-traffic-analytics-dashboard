@@ -25,6 +25,10 @@ def probe(cfg):
                 except Exception as ex:
                     e["discovered_error"] = f"{type(ex).__name__}: {ex}"
                 e["discover_error"] = r.state.get("discover_error", {}).get(p["name"], "")
+                urls = {"pollinations": "https://text.pollinations.ai/models", "openai-models": p["base"].rstrip("/") + "/models",
+                        "openrouter": p["base"] + "/models", "github-models": "https://models.github.ai/catalog/models"}
+                st, _h, body = r.http("GET", urls.get(p["discover"], ""), {"Accept": "application/json"}, None, r.timeout)
+                e["models_raw"] = {"status": st, "type": type(body).__name__, "sample": snippet(body, 700)}
             e["tests"] = []
             for model in r.models_for(p)[:3]:
                 for json_mode in (True, False):
