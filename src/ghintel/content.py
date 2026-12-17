@@ -280,6 +280,7 @@ CHANGELOG = [
         "README pull requests: GitHub's lazily computed mergeable flag is polled, so auto-merge works; conflicting pull requests are closed as stale and may be proposed again",
         "Privacy guard: generated text, caches and logs never repeat the name of a private repository; user-site and profile repositories are never optimized",
         "Providers that keep returning stub replies are benched for a week; old alert issues are closed automatically",
+        "Pollinations now points its default alias at a closed GPT model, so it is used only when its live model list contains an open-weight model",
         "Stricter pre-publish audit (unique titles and descriptions, JSON-LD required fields, heading order), accessibility fixes, lint in CI and test coverage raised from 63% to above 80%",
     ]),
     ("5.1.0", "2026-11-20", [

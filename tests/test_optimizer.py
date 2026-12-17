@@ -497,3 +497,31 @@ class InfraAndStubs(unittest.TestCase):
             r.dead.discard("groq")
             r.chat_json("t", "s", f"u{i}")
         self.assertGreater(r._st("groq")["cool"] - r.now(), 6 * 86400)
+
+
+class OpenWeightOnly(unittest.TestCase):
+    def test_provider_whose_models_are_closed_is_never_called(self):
+        chat_calls = []
+
+        def http(method, url, headers, body=None, timeout=45):
+            if url.endswith("/models"):
+                return 200, {}, [{"name": "openai-fast", "description": "GPT-6 Luna, no reasoning (Azure)", "aliases": ["gpt-oss"]}]
+            if "pollinations" in url:
+                chat_calls.append(url)
+                return resp(GOOD)
+            return 503, {}, {"error": "other provider is down"}   # keep the other keyless provider out of the picture
+        cfg = {**CFG, "ai": {**CFG["ai"], "order": ["pollinations"], "anon_enabled": True}}
+        r = Router(cfg, {}, {}, http=http, env={}, sleep=lambda s: None)
+        with self.assertRaises(AllFailed):
+            r.chat_json("t", "s", "u")
+        self.assertEqual(chat_calls, [], "a closed model must never receive repository text")
+
+    def test_pollinations_with_a_real_open_weight_model_is_used(self):
+        def http(method, url, headers, body=None, timeout=45):
+            if url.endswith("/models"):
+                return 200, {}, [{"name": "openai-fast", "description": "GPT-6 Luna (Azure)"}, {"name": "mistral", "description": "Mistral Small 3.2 24B"}]
+            return resp(GOOD)
+        cfg = {**CFG, "ai": {**CFG["ai"], "order": ["pollinations"], "anon_enabled": True}}
+        r = Router(cfg, {}, {}, http=http, env={}, sleep=lambda s: None)
+        _, meta = r.chat_json("t", "s", "u")
+        self.assertEqual(meta["model"], "mistral")

@@ -27,7 +27,7 @@ DEFAULT_PROVIDERS = [
      "models": ["gpt-oss-120b", "Mistral-Small-3.2-24B-Instruct-2506", "Meta-Llama-3_3-70B-Instruct"], "discover": "openai-models",
      "rpm": 4, "daily": 80, "json": True},
     {"name": "pollinations", "base": "https://text.pollinations.ai/openai", "path": "", "keys": [], "anon": True, "open": True,
-     "models": ["openai-fast"], "discover": "pollinations", "rpm": 1, "daily": 40, "json": False},
+     "models": [], "discover_only": True, "discover": "pollinations", "rpm": 1, "daily": 40, "json": False},
     {"name": "openrouter", "base": "https://openrouter.ai/api/v1", "keys": ["OPENROUTER_API_KEY"], "open": True,
      "models": ["meta-llama/llama-3.3-70b-instruct:free"], "discover": "openrouter", "rpm": 12, "daily": 40, "json": False,
      "headers": {"HTTP-Referer": "https://github.com/musman550/github-traffic-analytics-dashboard", "X-Title": "Traffic dashboard optimizer"}},
@@ -155,16 +155,20 @@ class Router:
     def models_for(self, p):
         name = p["name"]
         disc = self.state["discovered"].get(name)
-        if disc and disc.get("d") == self._today() and disc.get("models"):
+        if disc and disc.get("d") == self._today() and (disc.get("models") or p.get("discover_only")):
             return disc["models"]
         models = list(p.get("models", []))
         kind = p.get("discover")
+        if p.get("discover_only"):  # the provider changes what its aliases point to; trust only a live, filtered list
+            models = []
         if kind:
             try:
                 found = self._discover(p, kind)
                 if found:
                     models = found + [m for m in models if m not in found]
                     self.state["discovered"][name] = {"d": self._today(), "models": models[:6]}
+                elif p.get("discover_only"):
+                    self.state["discovered"][name] = {"d": self._today(), "models": []}
             except Exception:
                 pass
         if not (p.get("open", True) or self.allow_closed):
@@ -193,9 +197,9 @@ class Router:
             if st != 200 or not isinstance(body, list):
                 self.state.setdefault("discover_error", {})[p["name"]] = f"models {st}: {str(body)[:120]}"
                 return []
-            ids = [m["name"] for m in body if isinstance(m, dict) and m.get("name")
-                   and OPEN_RE.search(m.get("name", "") + " " + m.get("description", "")) and not m.get("audio") and not m.get("tools") is False and "vision" not in str(m.get("description", "")).lower()][:6]
-            ids = ids or [m["name"] for m in body if isinstance(m, dict) and OPEN_RE.search(m.get("name", "") + " " + m.get("description", ""))][:6]
+            ids = [m["name"] for m in body if isinstance(m, dict) and m.get("name") and OPEN_RE.search(m["name"] + " " + m.get("description", ""))
+                   and not re.search(r"gpt-\d|azure|openai|claude|gemini|grok", m.get("description", ""), re.I)
+                   and not m.get("audio")][:6]
         elif kind == "openrouter":
             st, _h, body = self.http("GET", p["base"] + "/models", {"Accept": "application/json"}, None, self.timeout)
             if st != 200 or not isinstance(body, dict):
