@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16T09:47:58+00:00",
+ "date": "2026-12-17T04:09:09+00:00",
  "providers": [
   {
    "name": "groq",
@@ -14,6 +14,11 @@
   {
    "discover_error": "catalog 200: OK\r\n",
    "discovered": [],
+   "models_raw": {
+    "sample": "OK\r\n",
+    "status": 200,
+    "type": "str"
+   },
    "name": "github-models",
    "open_weight": true,
    "tests": [
@@ -21,7 +26,7 @@
      "content": "",
      "json_mode": true,
      "model": "meta/Llama-3.3-70B-Instruct",
-     "ms": 114,
+     "ms": 104,
      "raw": "OK\r\n",
      "status": 200
     },
@@ -29,7 +34,7 @@
      "content": "",
      "json_mode": false,
      "model": "meta/Llama-3.3-70B-Instruct",
-     "ms": 145,
+     "ms": 132,
      "raw": "OK\r\n",
      "status": 200
     },
@@ -37,7 +42,7 @@
      "content": "",
      "json_mode": true,
      "model": "meta/Llama-4-Scout-17B-16E-Instruct",
-     "ms": 109,
+     "ms": 115,
      "raw": "OK\r\n",
      "status": 200
     },
@@ -45,23 +50,23 @@
      "content": "",
      "json_mode": false,
      "model": "meta/Llama-4-Scout-17B-16E-Instruct",
-     "ms": 142,
-     "raw": "OK\r\n",
-     "status": 200
-    },
-    {
-     "content": "",
-     "json_mode": true,
-     "model": "deepseek/DeepSeek-V3-0324",
-     "ms": 106,
-     "raw": "OK\r\n",
-     "status": 200
-    },
-    {
-     "content": "",
-     "json_mode": false,
-     "model": "deepseek/DeepSeek-V3-0324",
      "ms": 104,
+     "raw": "OK\r\n",
+     "status": 200
+    },
+    {
+     "content": "",
+     "json_mode": true,
+     "model": "deepseek/DeepSeek-V3-0324",
+     "ms": 89,
+     "raw": "OK\r\n",
+     "status": 200
+    },
+    {
+     "content": "",
+     "json_mode": false,
+     "model": "deepseek/DeepSeek-V3-0324",
+     "ms": 108,
      "raw": "OK\r\n",
      "status": 200
     }
@@ -72,9 +77,14 @@
    "discovered": [
     "gpt-oss-120b",
     "Mistral-Small-3.2-24B-Instruct-2506",
-    "Qwen3.5-9B",
+    "Qwen3.6-27B",
     "Meta-Llama-3_3-70B-Instruct"
    ],
+   "models_raw": {
+    "sample": "{\"object\": \"list\", \"data\": [{\"id\": \"whisper-large-v3-turbo\", \"created\": 1754992184, \"object\": \"model\", \"owned_by\": \"OpenAi\", \"pricing\": {\"currency_unit\": \"USD\", \"completion\": \"0\", \"image\": \"0\", \"prompt\": \"0\", \"request\": \"0\", \"input_cache_reads\": \"0\", \"input_cache_writes\": \"0\"}, \"context_length\": 0, \"max_completion_tokens\": 0}, {\"id\": \"solaria-3\", \"created\": 1794911008, \"object\": \"model\", \"owned_by\": \"Gladia\", \"pricing\": {\"currency_unit\": \"USD\", \"completion\": \"0\", \"image\": \"0\", \"prompt\": \"0\", \"request\": \"0\", \"input_cache_reads\": \"0\", \"input_cache_writes\": \"0\"}, \"context_length\": 0, \"max_completion_tokens\": 0}, {\"id\": \"whisper-large-v3\", \"created\": 1754992184, \"object\": \"model\", \"owned_by\": \"O",
+    "status": 200,
+    "type": "dict"
+   },
    "name": "ovhcloud",
    "open_weight": true,
    "tests": [
@@ -82,7 +92,7 @@
      "content": "{\"ok\": true}",
      "json_mode": true,
      "model": "gpt-oss-120b",
-     "ms": 1259,
+     "ms": 1536,
      "raw": "",
      "status": 200
     },
@@ -90,23 +100,36 @@
      "content": "{\"ok\": true}",
      "json_mode": true,
      "model": "Mistral-Small-3.2-24B-Instruct-2506",
-     "ms": 1078,
+     "ms": 905,
      "raw": "",
      "status": 200
     },
     {
-     "content": "{\"ok\": true}",
+     "content": "",
      "json_mode": true,
-     "model": "Qwen3.8-27B",
-     "ms": 806,
-     "raw": "",
+     "model": "Qwen3.5-9B",
+     "ms": 1333,
+     "raw": "{\"id\": \"chatcmpl-req_01MA1333EX7JXQ52S17HF9RPFF\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"reasoning\": \"Thinking Process:\\n1.  **Analyze the Request:** The user wants me to return exactly `{\\\"ok\\\": true}` in JSON format.\\n2.  **Check Constrai",
      "status": 200
+    },
+    {
+     "content": "",
+     "json_mode": false,
+     "model": "Qwen3.5-9B",
+     "ms": 849,
+     "raw": "{\"message\": \"API rate limit exceeded\", \"request_id\": \"13132751ffc5ce20fea8004998bff25d\"}",
+     "status": 429
     }
    ]
   },
   {
    "discover_error": "",
    "discovered": [],
+   "models_raw": {
+    "sample": "[{\"name\": \"openai-fast\", \"description\": \"GPT-6 Luna, no reasoning (Azure)\", \"reasoning\": true, \"tier\": \"anonymous\", \"community\": false, \"input_modalities\": [\"text\"], \"output_modalities\": [\"text\"], \"tools\": true, \"aliases\": [\"openai\", \"gpt-oss\", \"gpt-oss-20b\", \"ovh-reasoning\"], \"vision\": false, \"audio\": false}]",
+    "status": 200,
+    "type": "list"
+   },
    "name": "pollinations",
    "open_weight": true,
    "tests": [
@@ -114,7 +137,7 @@
      "content": "{\"ok\": true}",
      "json_mode": true,
      "model": "openai-fast",
-     "ms": 425,
+     "ms": 477,
      "raw": "",
      "status": 200
     }
