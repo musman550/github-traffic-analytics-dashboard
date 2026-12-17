@@ -40,12 +40,19 @@ class WorkflowSafety(unittest.TestCase):
         groups = {n: w.get("concurrency", {}).get("group") for n, w, _ in self.workflows() if n in ("collect.yml", "optimize.yml", "ai-probe.yml")}
         self.assertEqual(set(groups.values()), {"collect"}, groups)
 
+    def test_data_writing_workflows_check_out_the_latest_main_not_the_queued_trigger_commit(self):
+        for name, w, _ in self.workflows():
+            if name in ("collect.yml", "optimize.yml", "ai-probe.yml"):
+                co = [s for s in w["jobs"][next(iter(w["jobs"]))]["steps"] if str(s.get("uses", "")).startswith("actions/checkout")][0]
+                self.assertIn("default_branch", str(co["with"].get("ref", "")), f"{name}: a run queued behind another one would build on stale data")
+
     def test_commit_steps_stage_everything_the_build_writes(self):
         for name, _w, raw in self.workflows():
             if "Commit data" in raw:
                 self.assertIn("git add -A docs CHANGELOG.md", raw, name)
                 self.assertIn("--autostash", raw, name)
                 self.assertIn("for attempt in 1 2 3", raw, name)  # pushes are retried (races with other runs)
+                self.assertIn("git rebase --abort", raw, name)
 
 
 if __name__ == "__main__":
