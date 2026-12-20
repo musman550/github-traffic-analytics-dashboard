@@ -1,6 +1,6 @@
 # GitHub Traffic Analytics Dashboard
 
-> Free, open-source dashboard that stores GitHub repository traffic (views, clones, referrers, stars) permanently, beyond GitHub's 14-day limit. Public repositories only, no login. Data through 2026-12-18, updated 2026-12-19.
+> Free, open-source dashboard that stores GitHub repository traffic (views, clones, referrers, stars) permanently, beyond GitHub's 14-day limit. Public repositories only, no login. Data through 2026-12-19, updated 2026-12-20.
 
 ## Pages
 - [Dashboard](https://musman550.github.io/github-traffic-analytics-dashboard/): overview, trends, sources, repositories, insights, links, comments
@@ -25,22 +25,22 @@
 - [Atom feed](https://musman550.github.io/github-traffic-analytics-dashboard/feed.xml): weekly reports
 
 ## Key facts
-- Tracked public repositories: 351
-- Last 30 days: 629 views, 16861 clones. Stars: 8. Forks: 0.
+- Tracked public repositories: 355
+- Last 30 days: 626 views, 17144 clones. Stars: 9. Forks: 0.
 - Source of data: GitHub REST API traffic endpoints (https://docs.github.com/rest/metrics/traffic)
 - GitHub keeps only 14 days of traffic and the top 10 referrers/paths; this project stores every day.
 
 ## Top repositories by score
-- talashly: 96 views, 1667 clones, 0 stars (30 days) - https://github.com/musman550/talashly
-- musman550.github.io: 5 views, 1195 clones, 0 stars (30 days) - https://github.com/musman550/musman550.github.io
-- github-traffic-analytics-dashboard: 18 views, 1074 clones, 0 stars (30 days) - https://github.com/musman550/github-traffic-analytics-dashboard
-- musfira-oracle-status: 3 views, 633 clones, 0 stars (30 days) - https://github.com/musman550/musfira-oracle-status
-- musfira-ai-repo-bot: 1 views, 582 clones, 0 stars (30 days) - https://github.com/musman550/musfira-ai-repo-bot
-- musfiraai-mcp-server: 1 views, 571 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-mcp-server
-- musfiraai-free-tools: 10 views, 429 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-free-tools
-- girlfriend-automate: 28 views, 294 clones, 0 stars (30 days) - https://github.com/musman550/girlfriend-automate
-- musfiraai-mcp: 3 views, 209 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-mcp
-- talashly-monitor: 5 views, 171 clones, 0 stars (30 days) - https://github.com/musman550/talashly-monitor
+- talashly: 92 views, 1584 clones, 0 stars (30 days) - https://github.com/musman550/talashly
+- musman550.github.io: 5 views, 1282 clones, 0 stars (30 days) - https://github.com/musman550/musman550.github.io
+- github-traffic-analytics-dashboard: 18 views, 961 clones, 0 stars (30 days) - https://github.com/musman550/github-traffic-analytics-dashboard
+- musfira-oracle-status: 3 views, 685 clones, 0 stars (30 days) - https://github.com/musman550/musfira-oracle-status
+- musfira-ai-repo-bot: 1 views, 572 clones, 0 stars (30 days) - https://github.com/musman550/musfira-ai-repo-bot
+- musfiraai-mcp-server: 1 views, 549 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-mcp-server
+- musfiraai-free-tools: 8 views, 420 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-free-tools
+- girlfriend-automate: 28 views, 293 clones, 0 stars (30 days) - https://github.com/musman550/girlfriend-automate
+- musfiraai-mcp: 3 views, 189 clones, 0 stars (30 days) - https://github.com/musman550/musfiraai-mcp
+- base64-encoder-and-decoder: 2 views, 173 clones, 0 stars (30 days) - https://github.com/musman550/base64-encoder-and-decoder
 
 ## FAQ
 
@@ -72,7 +72,7 @@ Yes. It is open source under the MIT license: fork github.com/musman550/github-t
 Only the repository owner can change the code and data. The main branch is protected, forks cannot write to it, and the site runs under a strict content-security policy.
 
 ### How many repositories are tracked right now?
-351 public repositories, with data through 2026-12-18.
+355 public repositories, with data through 2026-12-19.
 
 ### Can I see who visited my GitHub repository?
 No. GitHub's traffic data is aggregate only: counts of views and clones, unique-visitor estimates and referrer sites. It does not identify individual visitors.
