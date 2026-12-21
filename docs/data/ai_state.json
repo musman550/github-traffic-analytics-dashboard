@@ -14,7 +14,7 @@
    ]
   },
   "pollinations": {
-   "d": "2026-12-17",
+   "d": "2026-12-21",
    "models": []
   }
  },
@@ -206,7 +206,7 @@
    "name": "github-models",
    "ok": 0,
    "open_weight": true,
-   "today": 2
+   "today": 0
   },
   {
    "avg_ms": 10746,
@@ -314,5 +314,5 @@
    "today": 0
   }
  ],
- "updated": "2026-12-17T11:06:11+00:00"
+ "updated": "2026-12-21T08:15:32+00:00"
 }

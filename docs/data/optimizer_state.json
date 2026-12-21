@@ -1,27 +1,18 @@
 {
- "ai_calls": 1,
- "api_calls": 43,
+ "ai_calls": 0,
+ "api_calls": 32,
  "counts": {
-  "ai": 0,
-  "applied": 5,
-  "checked": 10,
+  "ai": 1,
+  "applied": 0,
+  "checked": 12,
   "prs": 0,
-  "rules": 10,
-  "skipped": 5
+  "rules": 11,
+  "skipped": 0
  },
  "enabled": true,
- "last_run": "2026-12-17T11:06:11+00:00",
- "mode": "live",
- "notes": [
-  "auto-merged musman550/json-formatter#1",
-  "auto-merged musman550/password-generator#1",
-  "auto-merged musman550/remove-extra-spaces#1",
-  "auto-merged musman550/text-case-converter#1",
-  "auto-merged musman550/text-to-binary#1",
-  "auto-merged musman550/add-line-numbers#1",
-  "auto-merged musman550/remove-line-breaks#1",
-  "auto-merged musman550/word-frequency-counter#1"
- ],
+ "last_run": "2026-12-21T08:15:32+00:00",
+ "mode": "dry",
+ "notes": [],
  "providers_configured": [
   "github-models",
   "ovhcloud",
