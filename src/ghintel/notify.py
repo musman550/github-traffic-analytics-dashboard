@@ -48,6 +48,8 @@ def thread(repo, title, body, thread_title="Dashboard activity log", label="acti
         return json.loads(urllib.request.urlopen(req, timeout=30).read() or b"null")
     try:
         found = [i for i in call("GET", f"/repos/{repo}/issues?labels={label}&state=open&per_page=5") if "pull_request" not in i]
+        if not found:  # label queries can lag right after creation: also look for the exact title, so no duplicate thread is made
+            found = [i for i in call("GET", f"/repos/{repo}/issues?state=open&per_page=100") if "pull_request" not in i and i["title"] == thread_title]
         if found:
             number = found[0]["number"]
         else:

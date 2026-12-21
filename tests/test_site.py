@@ -116,5 +116,43 @@ class AlertHousekeeping(unittest.TestCase):
         self.assertEqual([c for c in calls if c[0] == "PATCH"], [("PATCH", "https://api.github.com/repos/o/r/issues/1")])
 
 
+class ActivityThread(unittest.TestCase):
+    def run_thread(self, label_hits, title_hits):
+        from ghintel import notify
+        calls = []
+
+        class Resp:
+            def __init__(self, data): self.data = data
+            def read(self): return json.dumps(self.data).encode()
+
+        def fake_urlopen(req, timeout=30):
+            url, method = req.full_url, req.get_method()
+            calls.append((method, url))
+            if method == "GET" and "labels=activity-log" in url: return Resp(label_hits)
+            if method == "GET": return Resp(title_hits)
+            if method == "POST" and url.endswith("/issues"): return Resp({"number": 99})
+            return Resp({})
+        with mock.patch.dict(os.environ, {"GH_PAT": "t"}), mock.patch("urllib.request.urlopen", fake_urlopen):
+            ok = notify.thread("o/r", "Weekly report", "details")
+        return ok, calls
+
+    def test_posts_a_comment_on_the_existing_thread(self):
+        ok, calls = self.run_thread([{"number": 5, "title": "Dashboard activity log"}], [])
+        self.assertTrue(ok)
+        self.assertIn(("POST", "https://api.github.com/repos/o/r/issues/5/comments"), calls)
+        self.assertNotIn(("POST", "https://api.github.com/repos/o/r/issues"), calls)
+
+    def test_finds_the_thread_by_title_when_the_label_query_lags_instead_of_creating_a_duplicate(self):
+        ok, calls = self.run_thread([], [{"number": 7, "title": "Dashboard activity log"}, {"number": 8, "title": "Other"}])
+        self.assertTrue(ok)
+        self.assertNotIn(("POST", "https://api.github.com/repos/o/r/issues"), calls)
+        self.assertIn(("POST", "https://api.github.com/repos/o/r/issues/7/comments"), calls)
+
+    def test_creates_the_thread_once_when_it_does_not_exist(self):
+        ok, calls = self.run_thread([], [])
+        self.assertIn(("POST", "https://api.github.com/repos/o/r/issues"), calls)
+        self.assertIn(("POST", "https://api.github.com/repos/o/r/issues/99/comments"), calls)
+
+
 if __name__ == "__main__":
     unittest.main()
