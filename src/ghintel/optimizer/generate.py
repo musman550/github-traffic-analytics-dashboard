@@ -22,8 +22,22 @@ KNOWN = {  # phrase found in README -> topic (only used when the phrase is reall
 }
 
 
+MANAGED = re.compile(r"<!--\s*([\w-]+):START\s*-->.*?<!--\s*\1:END\s*-->", re.S)
+BRANDS = {"openai", "chatgpt", "claude", "anthropic", "gemini", "google", "microsoft", "nvidia", "amazon", "aws", "azure", "deepseek", "grok", "xai"}
+
+
+def strip_managed(text):
+    """Remove every <!-- NAME:START --> ... <!-- NAME:END --> block (ours, branding footers, other bots)."""
+    return MANAGED.sub("", text or "")
+
+
+def is_generator_managed(readme, markers):
+    """True when a tool regenerates this README (it would overwrite anything we add)."""
+    return any(m in (readme or "") for m in markers)
+
+
 def clean_readme(text, start, end, limit=4500):
-    t = text or ""
+    t = strip_managed(text)
     t = re.sub(re.escape(start) + r".*?" + re.escape(end), "", t, flags=re.S)
     t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
@@ -156,9 +170,13 @@ def sanitize(obj, ctx):
         except ValueError as e:
             dropped.append(f"description: {e}")
     sw = source_words(ctx)
+    rd = (ctx.get("readme") or "").lower()
     for tpc in obj.get("topics") or []:
         if isinstance(tpc, str) and topic_ok(tpc, sw):
-            if tpc not in clean["topics"]:
+            brand = tpc.split("-")[0] in BRANDS
+            if brand and len(re.findall(r"(?<![a-z0-9])" + re.escape(tpc.split("-")[0]) + r"(?![a-z0-9])", rd)) < 2:
+                dropped.append(f"topic {tpc!r} (another company's name needs repeated evidence)")
+            elif tpc not in clean["topics"]:
                 clean["topics"].append(tpc)
         else:
             dropped.append(f"topic {tpc!r}")

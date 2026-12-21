@@ -55,3 +55,14 @@ def select(cfg, repos, log, today, limit=None, only=None, owner=None):
         out.append((priority(r, cls), n, cls, r))
     out.sort(key=lambda x: (-x[0], x[1]))
     return out[:limit]
+
+
+def last_live(log, repo):
+    es = sorted(live_entries(log, repo), key=lambda e: e["date"])
+    return es[-1] if es else None
+
+
+def readme_overwritten(log, repo, readme_raw, block_start):
+    """A merged README block that is no longer present means another tool rewrites this README."""
+    merged = any((e.get("readme") or {}).get("status") == "merged" for e in live_entries(log, repo))
+    return merged and block_start not in (readme_raw or "")

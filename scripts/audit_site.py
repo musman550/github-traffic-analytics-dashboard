@@ -41,6 +41,8 @@ def audit(root, base):
         if txt.lstrip().startswith("google-site-verification:"):  # Search Console ownership file, not a page
             continue
         n += 1
+        if len(txt.encode()) > 1_000_000:
+            errs.append(f"{rel}: page is {len(txt.encode()) // 1024} KB (budget 1000 KB)")
         try:
             html5lib.HTMLParser(strict=True).parse(txt)
         except Exception as e:

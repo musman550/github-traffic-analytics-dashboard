@@ -198,12 +198,14 @@ class Alerts(unittest.TestCase):
             try:
                 os.makedirs("docs/data")
                 sent = []
-                notify.issue = lambda repo, title, body, labels=("alert",): sent.append(title) or True
+                notify.issue = lambda repo, title, body, labels=("alert",): sent.append(("issue", title)) or True
+                notify.thread = lambda repo, title, body, **k: sent.append(("thread", title)) or True
                 notify.telegram = lambda text: False
                 cfg = {"repo_full_name": "o/r", "notifications": {"issues": True, "telegram": True}}
-                alerts.deliver(cfg, [("A", "x"), ("B", "y")])
+                alerts.deliver(cfg, [("A", "x"), ("Collection run had problems on 2026-11-20", "y")])
                 alerts.deliver(cfg, [("A", "x"), ("C", "z")])
-                self.assertEqual(sent, ["A", "B", "C"])
+                # digests go to the single thread, problems become their own issue, nothing is sent twice
+                self.assertEqual(sent, [("thread", "A"), ("issue", "Collection run had problems on 2026-11-20"), ("thread", "C")])
             finally:
                 os.chdir(cwd)
 

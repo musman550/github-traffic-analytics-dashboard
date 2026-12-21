@@ -275,6 +275,12 @@ print(s["totals"]["views_30d"], "views in the last 30 days")</code></pre>
 
 # ---------------------------------------------------------------- changelog
 CHANGELOG = [
+    ("5.3.0", "2026-12-21", [
+        "Optimizer no longer rewrites READMEs that did not change, skips tiny READMEs, READMEs that another tool regenerates (or has overwritten after a merge) and caps README pull requests per run",
+        "Another company's name (OpenAI, Claude, Google...) is only added as a topic when the README mentions it repeatedly; branding footers are ignored when reading a README",
+        "Digests (weekly reports, optimizer runs, spikes) are posted as comments on one activity-log issue instead of opening a new issue each time; failures still open their own issue",
+        "The static repositories page shows all tool repositories plus the 300 best-ranked generated ones (full list in repos.csv); the audit enforces a page size budget",
+    ]),
     ("5.2.0", "2026-12-12", [
         "Full project audit: fetch scheduling is now phase-locked so a full refresh no longer causes a burst of API calls every third day (peak load about 43% lower)",
         "README pull requests: GitHub's lazily computed mergeable flag is polled, so auto-merge works; conflicting pull requests are closed as stale and may be proposed again",
@@ -357,12 +363,19 @@ def status_body(cfg, s, runs, base):
 # ---------------------------------------------------------------- repositories index
 def repositories_body(cfg, s, base):
     rows = ""
-    for r in s["repos"]:
+    cap = cfg.get("repositories_page_cap", 300)
+    o = cfg.get("optimizer", {})
+    is_gen = lambda n: any(n.startswith(p) for p in o.get("generated_prefixes", []))
+    shown = [r for r in s["repos"] if not is_gen(r["name"])]
+    shown += [r for r in s["repos"] if is_gen(r["name"])][:cap]       # generated repos are ranked by score; the rest are in repos.csv
+    shown.sort(key=lambda r: -r["score"])
+    for r in shown:
         rows += (f'<tr><td style="white-space:normal"><a href="{e(r["url"])}" rel="noopener"><b>{e(r["name"])}</b></a>'
                  f'<div class="mut" style="font-size:12.5px">{e(r["desc"])}</div></td><td>{e(r["lang"] or "–")}</td><td>{r["stars"]}</td>'
                  f'<td>{r["v30"]:,}</td><td>{e(r["pushed"])}</td><td><a href="{base}#repo/{e(r["name"])}">Stats</a></td></tr>')
     t = s["totals"]
-    return (f'<p class="lead">All {t["repos"]:,} public repositories with their GitHub description, language, stars and views in the last 30 days. '
+    more = f" Showing {len(shown):,} of {t['repos']:,}; the complete list is in <a href=\"{base}data/repos.csv\">repos.csv</a>." if len(shown) < t["repos"] else ""
+    return (f'<p class="lead">{len(shown):,} of {t["repos"]:,} public repositories with their GitHub description, language, stars and views in the last 30 days.{more} '
             f'Use the <a href="{base}#repos">interactive table</a> to search, filter and compare.</p>'
             f'<div class="wrapx"><table><thead><tr><th>Repository</th><th>Language</th><th>Stars</th><th>Views 30d</th><th>Last push</th><th><span class="sr">Details</span></th></tr></thead><tbody>{rows}</tbody></table></div>'
             f'<p class="note">Data through {e(s["last_data_day"])}. Private repositories are never included.</p>')

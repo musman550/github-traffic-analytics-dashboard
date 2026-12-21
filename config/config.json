@@ -22,9 +22,10 @@
   "notifications": {
     "issues": true,
     "telegram": true,
-    "auto_close_days": 14
+    "auto_close_days": 14,
+    "mode": "thread"
   },
-  "version": "5.2.0",
+  "version": "5.3.0",
   "optimizer": {
     "enabled": true,
     "max_repos_per_run": 10,
@@ -51,7 +52,12 @@
     "use_judge": true,
     "remove_junk_topics": true,
     "generated_max_new_topics": 0,
-    "rules_cooldown_days": 3
+    "rules_cooldown_days": 3,
+    "min_readme_chars": 500,
+    "max_readme_prs_per_run": 4,
+    "generator_markers": [
+      "<!-- keywords:"
+    ]
   },
   "ai": {
     "allow_closed_models": false,
@@ -71,5 +77,6 @@
     "providers": {},
     "anon_enabled": true
   },
-  "root_site": true
+  "root_site": true,
+  "repositories_page_cap": 300
 }

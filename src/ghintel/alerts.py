@@ -51,7 +51,10 @@ def deliver(cfg, items):
             continue
         ok = False
         if cfg.get("notifications", {}).get("issues"):
-            ok = notify.issue(cfg["repo_full_name"], title, body) or ok
+            if title.startswith("Collection run had problems") or cfg.get("notifications", {}).get("mode") == "issues":
+                ok = notify.issue(cfg["repo_full_name"], title, body) or ok          # problems need to be seen as issues
+            else:
+                ok = notify.thread(cfg["repo_full_name"], title, body) or ok         # digests go to one thread
         if cfg.get("notifications", {}).get("telegram"):
             ok = notify.telegram(f"{title}\n\n{body}") or ok
         if ok:

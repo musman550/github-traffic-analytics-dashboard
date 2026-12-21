@@ -35,6 +35,32 @@ def issue(repo, title, body, labels=("alert",)):
         return False
 
 
+def thread(repo, title, body, thread_title="Dashboard activity log", label="activity-log"):
+    """Post an update as a comment on one long-lived issue instead of opening a new issue each time."""
+    tok = os.environ.get("GH_PAT")
+    if not tok:
+        return False
+    hdr = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"}
+
+    def call(method, path, data=None):
+        req = urllib.request.Request("https://api.github.com" + path, method=method, headers=hdr,
+                                     data=json.dumps(data).encode() if data is not None else None)
+        return json.loads(urllib.request.urlopen(req, timeout=30).read() or b"null")
+    try:
+        found = [i for i in call("GET", f"/repos/{repo}/issues?labels={label}&state=open&per_page=5") if "pull_request" not in i]
+        if found:
+            number = found[0]["number"]
+        else:
+            number = call("POST", f"/repos/{repo}/issues", {"title": thread_title, "labels": [label],
+                          "body": "Automatic updates from the dashboard (weekly reports, optimizer runs, traffic spikes) are posted here as comments, "
+                                  "so the issue list stays clean. Failures open their own issue."})["number"]
+        call("POST", f"/repos/{repo}/issues/{number}/comments", {"body": f"**{title}**\n\n{body}"})
+        return True
+    except Exception as e:
+        print("thread failed:", type(e).__name__)
+        return False
+
+
 def close_stale_alerts(repo, days):
     """Close open alert issues older than `days` days so notifications do not pile up."""
     tok = os.environ.get("GH_PAT")

@@ -6,7 +6,7 @@ from ghintel.optimizer import apply as A, evaluate as E, generate as G, select a
 OCFG = {"enabled": True, "max_repos_per_run": 10, "cooldown_days": 21, "evaluate_after_days": 14, "min_baseline_views": 20,
         "drop_threshold": 0.3, "auto_merge_days": 3, "readme_declined_cooldown_days": 90,
         "exclude": ["profile-repo"], "generated_prefixes": ["bot-"], "generated_readme": False,
-        "description_policy": "improve_if_weak", "max_topics": 12, "branch_prefix": "auto-seo/",
+        "description_policy": "improve_if_weak", "max_topics": 12, "min_readme_chars": 0, "max_readme_prs_per_run": 4, "generator_markers": ["<!-- keywords:"], "branch_prefix": "auto-seo/",
         "block_start": "<!-- AUTO-SEO:START -->", "block_end": "<!-- AUTO-SEO:END -->", "use_judge": True}
 CFG = {"optimizer": OCFG, "ai": {"no_throttle": True, "anon_enabled": False, "order": ["groq", "cerebras", "mistral", "gemini"]}, "min_rate_remaining": 10,
        "site_url": "https://x.test/", "repo_full_name": "o/r"}
@@ -525,3 +525,60 @@ class OpenWeightOnly(unittest.TestCase):
         r = Router(cfg, {}, {}, http=http, env={}, sleep=lambda s: None)
         _, meta = r.chat_json("t", "s", "u")
         self.assertEqual(meta["model"], "mistral")
+
+
+class ChurnGuards(unittest.TestCase):
+    def test_every_managed_block_is_ignored_when_reading_a_readme(self):
+        t = ("# T\n\nReal intro text.\n\n<!-- AUTO-SEO:START -->\nours\n<!-- AUTO-SEO:END -->\n\n## Use\nrun it\n\n"
+             "<!-- BRANDING:START -->\n▶️ YouTube: [x](https://youtube.com/x)\n<!-- BRANDING:END -->\n")
+        out = G.strip_managed(t)
+        self.assertNotIn("ours", out)
+        self.assertNotIn("YouTube", out)
+        self.assertIn("Real intro text.", out)
+        self.assertNotIn("YouTube", G.clean_readme(t, OCFG["block_start"], OCFG["block_end"]))
+
+    def test_another_companys_name_needs_repeated_evidence_as_a_topic(self):
+        once = {**CTX, "readme": "# X\n\nAn OpenAI-compatible server for local models. Uses Docker.\n"}
+        clean, dropped = G.sanitize({"description": None, "topics": ["openai", "docker"]}, once)
+        self.assertEqual(clean["topics"], ["docker"])
+        self.assertTrue(any("another company" in d for d in dropped))
+        many = {**CTX, "readme": "# X\n\nCalls OpenAI for summaries. Set your OpenAI key. Uses Docker.\n"}
+        self.assertEqual(G.sanitize({"topics": ["openai"]}, many)[0]["topics"], ["openai"])
+
+    def test_overwritten_and_generator_managed_readmes_are_detected(self):
+        merged = [{"repo": "t", "mode": "live", "date": "2026-11-01", "readme": {"status": "merged"}}]
+        self.assertTrue(S.readme_overwritten(merged, "t", "# Regenerated README without our block", OCFG["block_start"]))
+        self.assertFalse(S.readme_overwritten(merged, "t", "x " + OCFG["block_start"], OCFG["block_start"]))
+        self.assertFalse(S.readme_overwritten([], "t", "# x", OCFG["block_start"]))
+        self.assertTrue(G.is_generator_managed("# T\n<!-- keywords: a, b -->", OCFG["generator_markers"]))
+
+
+class RunGuards(RunIntegration):
+    """Re-uses the integration fixture: checks that unchanged READMEs, tiny READMEs and generator READMEs are not touched."""
+
+    def run_opt_cfg(self, dry, **opt):
+        from ghintel.optimizer import run as R
+        h = FakeHTTP({"api.groq.com": [resp(GOOD), resp({"score": 5, "unsupported": []})] * 3})
+        cfg = json.loads(json.dumps(CFG)); cfg["ai"]["order"] = ["groq"]; cfg["optimizer"].update(opt)
+        with mock.patch.object(R, "GH", FakeGH), mock.patch("ghintel.ai.router.http_json", h), mock.patch("time.sleep", lambda s: None):
+            return R.run(cfg, dry=dry), h
+
+    def test_unchanged_readme_is_skipped_without_model_calls_on_the_next_pass(self):
+        self.run_opt_cfg(False)
+        os.environ["GHINTEL_TODAY"] = "2026-12-20"   # cooldown over
+        counts, h = self.run_opt_cfg(False)
+        log = json.load(open("docs/data/optimizer_log.json"))
+        self.assertEqual(log[-1]["notes"], ["README unchanged since the last AI pass"])
+        self.assertEqual(len(h.calls), 0, "no AI calls for an unchanged README")
+
+    def test_tiny_readme_gets_metadata_but_no_pull_request(self):
+        self.run_opt_cfg(False, min_readme_chars=5000)
+        log = json.load(open("docs/data/optimizer_log.json"))
+        self.assertIsNone(log[0]["readme"])
+        self.assertTrue(any("too short" in n for n in log[0]["notes"]))
+        self.assertFalse(any(p.endswith("/pulls") for _, p, _ in FakeGH.sent))
+
+    def test_pull_request_cap_per_run(self):
+        self.run_opt_cfg(False, max_readme_prs_per_run=0)
+        self.assertFalse(any(p.endswith("/pulls") for _, p, _ in FakeGH.sent))
+        self.assertTrue(any("limit for this run" in n for n in json.load(open("docs/data/optimizer_log.json"))[0]["notes"]))

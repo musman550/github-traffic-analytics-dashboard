@@ -14,7 +14,9 @@ class WorkflowSafety(unittest.TestCase):
 
     def workflows(self):
         for p in sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml"))):
-            yield os.path.basename(p), yaml.safe_load(open(p, encoding="utf-8")), open(p, encoding="utf-8").read()
+            with open(p, encoding="utf-8") as fh:
+                raw = fh.read()
+            yield os.path.basename(p), yaml.safe_load(raw), raw
 
     def test_yaml_parses_and_run_blocks_are_valid_bash(self):
         for name, w, _ in self.workflows():

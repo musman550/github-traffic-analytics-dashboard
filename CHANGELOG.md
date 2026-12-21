@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.0 - 2026-12-21
+- Optimizer no longer rewrites READMEs that did not change, skips tiny READMEs, READMEs that another tool regenerates (or has overwritten after a merge) and caps README pull requests per run
+- Another company's name (OpenAI, Claude, Google...) is only added as a topic when the README mentions it repeatedly; branding footers are ignored when reading a README
+- Digests (weekly reports, optimizer runs, spikes) are posted as comments on one activity-log issue instead of opening a new issue each time; failures still open their own issue
+- The static repositories page shows all tool repositories plus the 300 best-ranked generated ones (full list in repos.csv); the audit enforces a page size budget
+
 ## 5.2.0 - 2026-12-12
 - Full project audit: fetch scheduling is now phase-locked so a full refresh no longer causes a burst of API calls every third day (peak load about 43% lower)
 - README pull requests: GitHub's lazily computed mergeable flag is polled, so auto-merge works; conflicting pull requests are closed as stale and may be proposed again
