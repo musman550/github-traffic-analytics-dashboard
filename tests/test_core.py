@@ -1,4 +1,5 @@
 import datetime as dt, json, os, tempfile, unittest
+from unittest import mock
 from ghintel.collector import cadence_for, is_due, merge_days
 from ghintel.insights import seo_audit
 
@@ -117,7 +118,9 @@ class FakeGH:
 class CollectorBehaviour(unittest.TestCase):
     def run_collect(self, today):
         from ghintel import collector
-        collector.GH = FakeGH
+        patcher = mock.patch.object(collector, "GH", FakeGH)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         os.environ["GHINTEL_TODAY"] = today
         cfg = {"include_forks": False, "include_archived": False, "exclude": [], "min_rate_remaining": 100,
                "sleep_between_calls": 0, "keep_source_days": 90, "cadence": CFG["cadence"]}
@@ -151,10 +154,9 @@ class CadencePeriod(unittest.TestCase):
         from ghintel import collector
         cwd = os.getcwd()
         days = []
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(collector, "GH", FakeGH):
             os.chdir(tmp)
             try:
-                collector.GH = FakeGH
                 cfg = {"include_forks": False, "include_archived": False, "exclude": [], "min_rate_remaining": 100,
                        "sleep_between_calls": 0, "keep_source_days": 90, "cadence": CFG["cadence"]}
                 for i in range(12):
@@ -198,12 +200,12 @@ class Alerts(unittest.TestCase):
             try:
                 os.makedirs("docs/data")
                 sent = []
-                notify.issue = lambda repo, title, body, labels=("alert",): sent.append(("issue", title)) or True
-                notify.thread = lambda repo, title, body, **k: sent.append(("thread", title)) or True
-                notify.telegram = lambda text: False
                 cfg = {"repo_full_name": "o/r", "notifications": {"issues": True, "telegram": True}}
-                alerts.deliver(cfg, [("A", "x"), ("Collection run had problems on 2026-11-20", "y")])
-                alerts.deliver(cfg, [("A", "x"), ("C", "z")])
+                with mock.patch.object(notify, "issue", lambda repo, title, body, labels=("alert",): sent.append(("issue", title)) or True), \
+                        mock.patch.object(notify, "thread", lambda repo, title, body, **k: sent.append(("thread", title)) or True), \
+                        mock.patch.object(notify, "telegram", lambda text: False):  # restored afterwards: no test pollution
+                    alerts.deliver(cfg, [("A", "x"), ("Collection run had problems on 2026-11-20", "y")])
+                    alerts.deliver(cfg, [("A", "x"), ("C", "z")])
                 # digests go to the single thread, problems become their own issue, nothing is sent twice
                 self.assertEqual(sent, [("thread", "A"), ("issue", "Collection run had problems on 2026-11-20"), ("thread", "C")])
             finally:
