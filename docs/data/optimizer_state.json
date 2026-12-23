@@ -1,16 +1,16 @@
 {
  "ai_calls": 0,
- "api_calls": 32,
+ "api_calls": 17,
  "counts": {
-  "ai": 1,
+  "ai": 0,
   "applied": 0,
-  "checked": 12,
+  "checked": 8,
   "prs": 0,
-  "rules": 11,
+  "rules": 8,
   "skipped": 0
  },
  "enabled": true,
- "last_run": "2026-12-21T08:15:32+00:00",
+ "last_run": "2026-12-23T08:06:00+00:00",
  "mode": "dry",
  "notes": [],
  "providers_configured": [
