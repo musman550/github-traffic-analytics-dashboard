@@ -48,6 +48,13 @@ class WorkflowSafety(unittest.TestCase):
                 co = [s for s in w["jobs"][next(iter(w["jobs"]))]["steps"] if str(s.get("uses", "")).startswith("actions/checkout")][0]
                 self.assertIn("default_branch", str(co["with"].get("ref", "")), f"{name}: a run queued behind another one would build on stale data")
 
+    def test_unit_test_failures_never_block_the_scheduled_data_runs(self):
+        # a red test once stopped data collection for two days; CI is the gate for code, the audit is the gate for the site
+        for name, w, _ in self.workflows():
+            if name in ("collect.yml", "optimize.yml"):
+                step = [s for s in w["jobs"][next(iter(w["jobs"]))]["steps"] if "unittest" in str(s.get("run", ""))][0]
+                self.assertTrue(step.get("continue-on-error"), name)
+
     def test_commit_steps_stage_everything_the_build_writes(self):
         for name, _w, raw in self.workflows():
             if "Commit data" in raw:
