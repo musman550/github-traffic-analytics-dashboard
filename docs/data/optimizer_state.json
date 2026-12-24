@@ -1,17 +1,17 @@
 {
- "ai_calls": 0,
- "api_calls": 17,
+ "ai_calls": 1,
+ "api_calls": 27,
  "counts": {
-  "ai": 0,
-  "applied": 0,
-  "checked": 8,
+  "ai": 1,
+  "applied": 4,
+  "checked": 10,
   "prs": 0,
-  "rules": 8,
-  "skipped": 0
+  "rules": 9,
+  "skipped": 6
  },
  "enabled": true,
- "last_run": "2026-12-23T08:06:00+00:00",
- "mode": "dry",
+ "last_run": "2026-12-24T11:43:57+00:00",
+ "mode": "live",
  "notes": [],
  "providers_configured": [
   "github-models",

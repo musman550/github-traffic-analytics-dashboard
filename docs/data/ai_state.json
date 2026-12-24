@@ -14,7 +14,7 @@
    ]
   },
   "pollinations": {
-   "d": "2026-12-23",
+   "d": "2026-12-24",
    "models": []
   }
  },
@@ -62,19 +62,19 @@
    "streak": 0
   },
   "github-models": {
-   "bad": 23,
-   "cool": 1798110353.5493822,
+   "bad": 24,
+   "cool": 1798717419.9338849,
    "day": {
-    "d": "2026-12-17",
-    "n": 2
+    "d": "2026-12-24",
+    "n": 1
    },
-   "fail": 6,
+   "fail": 7,
    "last_error": "not an API reply: OK\r\n",
    "last_ok": "",
    "lat": 0,
    "ok": 0,
-   "streak": 6,
-   "stubs": 3
+   "streak": 7,
+   "stubs": 4
   },
   "groq": {
    "bad": 0,
@@ -195,18 +195,18 @@
   },
   {
    "avg_ms": 0,
-   "bad": 23,
+   "bad": 24,
    "configured": true,
    "cooldown": true,
    "daily_cap": 100,
    "discover_error": "catalog 200: OK\r\n",
-   "fail": 6,
+   "fail": 7,
    "last_error": "not an API reply: OK\r\n",
    "last_ok": "",
    "name": "github-models",
    "ok": 0,
    "open_weight": true,
-   "today": 0
+   "today": 1
   },
   {
    "avg_ms": 10746,
@@ -314,5 +314,5 @@
    "today": 0
   }
  ],
- "updated": "2026-12-23T08:06:00+00:00"
+ "updated": "2026-12-24T11:43:57+00:00"
 }
