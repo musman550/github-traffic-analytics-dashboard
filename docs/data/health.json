@@ -1,11 +1,11 @@
 {
- "api_calls": 519,
+ "api_calls": 613,
  "errors": [],
- "last_run": "2026-12-28T09:55:13+00:00",
+ "last_run": "2026-12-29T09:43:01+00:00",
  "partial": false,
- "rate_remaining": 4481,
- "repos_seen": 370,
- "seconds": 129,
- "skipped_by_cadence": 242,
- "traffic_fetched": 128
+ "rate_remaining": 4387,
+ "repos_seen": 371,
+ "seconds": 182,
+ "skipped_by_cadence": 194,
+ "traffic_fetched": 177
 }
